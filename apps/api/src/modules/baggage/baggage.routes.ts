@@ -1,3 +1,5 @@
+import { logger } from '../../config/logger.js';
+import { publishNotification } from '../notifications/notification.service.js';
 import { Router } from 'express';
 import { requirePermission } from '../identity/auth.middleware.js';
 import { changeBaggageStatus, createBaggage, getBaggage, getBaggageEvents, listBaggage, reconcileFlightBaggage } from './baggage.service.js';
@@ -10,6 +12,8 @@ baggageRouter.post('/', requirePermission('baggage:create'), async (request, res
   try {
     const data = await createBaggage({ ...parsed.data, organizationId: request.tenant.organizationId, userId: request.auth.userId });
     if (!data) { response.status(404).json({ success: false, error: { code: 'FLIGHT_OPERATION_NOT_FOUND', message: 'An active tenant flight operation is required.' } }); return; }
+    try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'baggage_created', severity: 'info', title: 'Baggage record created', message: 'A baggage record was added to a tenant flight operation.', resourceType: 'baggage', resourceId: String((data as { _id: unknown })._id) }); }
+    catch (error) { logger.warn({ err: error }, 'Could not persist baggage creation notification'); }
     response.status(201).json({ success: true, data });
   } catch (error) { if (error instanceof Error && error.name === 'BaggageAssociationError') { response.status(422).json({ success: false, error: { code: 'INVALID_BAGGAGE_ASSOCIATION', message: error.message } }); return; } next(error); }
 });
