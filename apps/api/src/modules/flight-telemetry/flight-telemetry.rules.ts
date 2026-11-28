@@ -5,7 +5,7 @@ export function getTelemetryFreshness(observedAt:Date,now=new Date(),maxAgeSecon
  return age>maxAgeSeconds*1000?'stale':'fresh';
 }
 export function isTrackableOperationStatus(status:string):boolean{return ['departed','in_air','landed'].includes(status);}
-export type TrackPoint={observedAt:Date|string;latitude:number;longitude:number;groundSpeedKnots?:number;altitudeFeet?:number;onGround?:boolean;classification:string;};
+export type TrackPoint={observedAt:Date|string;latitude:number;longitude:number;groundSpeedKnots?:number|null;altitudeFeet?:number|null;onGround?:boolean|null;classification:string;};
 export type TrackSignal={code:'implausible_ground_speed'|'reported_speed_mismatch'|'altitude_discontinuity'|'observation_gap';severity:'warning'|'info';from:string;to:string;message:string;};
 const earthRadiusKm=6371.0088;
 function distanceKm(a:TrackPoint,b:TrackPoint){
