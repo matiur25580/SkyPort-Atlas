@@ -20,3 +20,34 @@ export type OrganizationPermission =
 export type AuthenticatedUser = { id: string; email: string; displayName: string };
 export type OrganizationSummary = { id: string; name: string; slug: string; status: string };
 export type OrganizationMembershipSummary = { organization: OrganizationSummary; role: OrganizationRole };
+
+export type FlightOperationStatus = InternationalFlightStatus;
+export type FlightOperationStatusSource = 'inherited-reference' | 'operator-entered';
+export type FlightOperationSummary = {
+  id: string;
+  flightId: string;
+  organizationId: string;
+  operationalStatus: FlightOperationStatus;
+  statusSource: FlightOperationStatusSource;
+  terminal?: string;
+  gate?: string;
+  estimatedDepartureAt?: string;
+  estimatedArrivalAt?: string;
+  actualDepartureAt?: string;
+  actualArrivalAt?: string;
+  delayReason?: string;
+  cancellationReason?: string;
+  updatedAt: string;
+};
+export type FlightOperationEventSummary = {
+  id: string;
+  operationId: string;
+  flightId: string;
+  actorUserId: string;
+  previousStatus?: FlightOperationStatus;
+  nextStatus: FlightOperationStatus;
+  source: FlightOperationStatusSource;
+  reason?: string;
+  occurredAt: string;
+  recordedAt: string;
+};
