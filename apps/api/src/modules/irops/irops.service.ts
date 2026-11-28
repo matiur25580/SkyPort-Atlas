@@ -39,8 +39,11 @@ export async function createDisruption(input: {
     let created: unknown = null;
     await session.withTransaction(async () => {
       const [item] = await DisruptionCase.create([{
-        ...input, organizationId: input.organizationId, userId: undefined, operationId: operation._id,
-        flightId: operation.flightId, affectedBookingIds: bookingIds, createdBy: input.userId, updatedBy: input.userId,
+        organizationId: input.organizationId, operationId: operation._id, flightId: operation.flightId,
+        type: input.type, severity: input.severity, title: input.title, description: input.description,
+        reasonCode: input.reasonCode, estimatedDelayMinutes: input.estimatedDelayMinutes,
+        divertedAirportCode: input.divertedAirportCode, affectedBookingIds: bookingIds,
+        recoveryPlan: input.recoveryPlan, createdBy: input.userId, updatedBy: input.userId,
       }], { session });
       await DisruptionEvent.create([{
         organizationId: input.organizationId, disruptionId: item._id, operationId: operation._id,
@@ -85,7 +88,7 @@ export async function changeDisruptionStatus(input: { organizationId: string; us
       item.status = input.status as typeof item.status;
       item.updatedBy = new mongoose.Types.ObjectId(input.userId);
       if (input.resolutionNote) item.resolutionNote = input.resolutionNote;
-      if (input.status === 'resolved') item.resolvedAt = new Date();
+      if (input.status === 'resolved' || input.status === 'closed') item.resolvedAt = item.resolvedAt ?? new Date();
       if (input.status === 'investigating' || input.status === 'recovery_in_progress') { item.resolvedAt = undefined; item.resolutionNote = undefined; }
       await item.save({ session });
       await DisruptionEvent.create([{
@@ -105,7 +108,9 @@ export async function addAffectedBookings(input: { organizationId: string; userI
       const item = await DisruptionCase.findOne({ _id: input.disruptionId, organizationId: input.organizationId }).session(session);
       if (!item) return;
       if (['resolved', 'closed'].includes(item.status)) throw new IropsConflictError('Affected bookings cannot be changed on a resolved or closed case.');
-      const merged = [...item.affectedBookingIds.map((id) => id.toString()), ...input.bookingIds];
+      const existing = item.affectedBookingIds.map((id) => id.toString());
+      const additions = input.bookingIds.filter((id) => !existing.includes(id));
+      const merged = [...existing, ...additions];
       const ids = await validateBookings(input.organizationId, item.flightId, merged, session);
       item.affectedBookingIds = ids.map((id) => new mongoose.Types.ObjectId(id));
       item.updatedBy = new mongoose.Types.ObjectId(input.userId);
@@ -113,7 +118,7 @@ export async function addAffectedBookings(input: { organizationId: string; userI
       await DisruptionEvent.create([{
         organizationId: input.organizationId, disruptionId: item._id, operationId: item.operationId,
         actorUserId: input.userId, eventType: 'booking_impact_recorded',
-        details: { addedBookingCount: input.bookingIds.length, totalAffectedBookingCount: ids.length }, note: input.note,
+        details: { addedBookingCount: additions.length, totalAffectedBookingCount: ids.length }, note: input.note,
       }], { session });
       updated = item.toObject();
     });
