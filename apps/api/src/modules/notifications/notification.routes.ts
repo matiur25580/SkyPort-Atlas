@@ -21,7 +21,7 @@ notificationRouter.get('/stream', requirePermission('notifications:read'), (requ
     response.write(`event: notification\ndata: ${JSON.stringify(payload)}\n\n`);
   });
   const heartbeat = setInterval(() => response.write(': keep-alive\n\n'), 25000);
-  request.on('close', () => { clearInterval(heartbeat); unsubscribe(); });
+  response.on('close', () => { clearInterval(heartbeat); unsubscribe(); });
 });
 notificationRouter.get('/', requirePermission('notifications:read'), async (request, response, next) => {
   const parsed = notificationListQuerySchema.safeParse(request.query);
