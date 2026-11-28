@@ -20,4 +20,17 @@ describe('organization role permissions', () => {
     expect(rolePermissions.airport_ops).toContain('flights:status:update');
     expect(rolePermissions.airport_ops).not.toContain('flights:write');
   });
+  it('grants airport operations inventory and allocation management', () => {
+    expect(rolePermissions.airport_ops).toContain('airport_resources:manage');
+    expect(rolePermissions.airport_ops).toContain('gate_allocations:manage');
+  });
+  it('allows airline operations to allocate but not administer airport resource inventory', () => {
+    expect(rolePermissions.airline_ops).toContain('airport_resources:read');
+    expect(rolePermissions.airline_ops).toContain('gate_allocations:manage');
+    expect(rolePermissions.airline_ops).not.toContain('airport_resources:manage');
+  });
+  it('denies passengers access to airport resource management', () => {
+    expect(rolePermissions.passenger).not.toContain('airport_resources:read');
+    expect(rolePermissions.passenger).not.toContain('gate_allocations:read');
+  });
 });
