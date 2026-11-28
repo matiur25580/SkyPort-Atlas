@@ -1,3 +1,5 @@
+import { logger } from '../../config/logger.js';
+import { publishNotification } from '../notifications/notification.service.js';
 import { Router } from 'express';
 import { requirePermission } from '../identity/auth.middleware.js';
 import { CrewConflictError, createCrewAssignment, createCrewMember, getCrewEvents, listCrewAssignments, listCrewMembers, updateCrewAssignmentStatus } from './crew.service.js';
@@ -43,6 +45,8 @@ crewRouter.post('/assignments', requirePermission('crew:assign'), async (request
   if (!parsed.success || !request.tenant || !request.auth) { response.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Invalid crew assignment.' } }); return; }
   try {
     const assignment = await createCrewAssignment({ ...parsed.data, organizationId: request.tenant.organizationId, userId: request.auth.userId });
+    try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'crew_assignment_created', severity: 'info', title: 'Crew assignment created', message: 'A crew duty assignment was added to a tenant flight operation.', resourceType: 'crew_assignment', resourceId: String((assignment as { _id: unknown })._id) }); }
+    catch (error) { logger.warn({ err: error }, 'Could not persist crew assignment notification'); }
     response.status(201).json({ success: true, data: assignment });
   } catch (error) {
     if (error instanceof CrewConflictError) { response.status(409).json({ success: false, error: { code: 'CREW_ASSIGNMENT_CONFLICT', message: error.message } }); return; }
