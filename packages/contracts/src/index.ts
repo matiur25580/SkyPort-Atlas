@@ -16,7 +16,13 @@ export type OrganizationRole = 'org_admin' | 'airline_ops' | 'airport_ops' | 'pa
 export type OrganizationPermission =
   | 'organization:read' | 'members:read' | 'members:manage'
   | 'flights:read' | 'flights:write' | 'flights:status:update'
-  | 'airports:read' | 'staff:read' | 'bookings:read' | 'profile:read';
+  | 'airports:read' | 'staff:read' | 'bookings:read' | 'bookings:create' | 'bookings:cancel' | 'bookings:manage' | 'tickets:read' | 'profile:read';
 export type AuthenticatedUser = { id: string; email: string; displayName: string };
 export type OrganizationSummary = { id: string; name: string; slug: string; status: string };
 export type OrganizationMembershipSummary = { organization: OrganizationSummary; role: OrganizationRole };
+
+export type BookingStatus='held'|'confirmed'|'cancelled'|'expired';
+export type BookingPassengerInput={fullName:string;email:string};
+export type BookingSummary={id:string;bookingReference:string;flightId:string;passengerCount:number;status:BookingStatus;holdExpiresAt:string;createdAt:string};
+export type SeatInventorySummary={flightId:string;capacity:number;availableSeats:number;heldSeats:number;confirmedSeats:number};
+export type IssuedTicket={ticketNumber:string;bookingId:string;flightId:string;passengerIndex:number;status:'issued'|'void';issuedAt:string};

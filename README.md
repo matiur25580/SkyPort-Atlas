@@ -59,7 +59,7 @@ See docs/architecture/identity-and-access.md for security boundaries and product
 
 See docs/architecture/flight-operations.md for API contracts, lifecycle rules, and transaction requirements.
 
-## Repository layout
+## Milestone 6 — Passenger Booking, Seat Inventory & Ticketing (in progress)\n\nTenant-scoped inventory, 15-minute booking holds, operator confirmation, ticket issuance, cancellation, and append-only lifecycle events. Payments, check-in, seat maps, and external reservation-system integrations are not included. See docs/architecture/passenger-booking-ticketing.md.\n\n## Repository layout
 
 ```text
 apps/
