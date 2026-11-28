@@ -1,0 +1,1 @@
+import {z} from 'zod'; export const checkInBookingIdSchema=z.string().regex(/^[a-f0-9]{24}$/i);
