@@ -52,8 +52,6 @@ iropsRouter.patch('/:disruptionId/status', requirePermission('irops:resolve'), a
     if (!data) { response.status(404).json({ success: false, error: { code: 'DISRUPTION_NOT_FOUND', message: 'Disruption case was not found.' } }); return; }
     try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'irops_status_changed', severity: parsed.data.status === 'closed' || parsed.data.status === 'resolved' ? 'info' : 'warning', title: 'Disruption status updated', message: `A disruption case moved to ${parsed.data.status.replaceAll('_', ' ')}.`, resourceType: 'disruption', resourceId: id.data }); }
     catch (error) { logger.warn({ err: error }, 'Could not persist IROPS status notification'); }
-    try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'booking_impact_updated', severity: 'warning', title: 'Disruption booking impact updated', message: 'Affected booking references were updated on a disruption case.', resourceType: 'disruption', resourceId: id.data }); }
-    catch (error) { logger.warn({ err: error }, 'Could not persist booking-impact notification'); }
     response.json({ success: true, data });
   } catch (error) {
     if (error instanceof IropsConflictError) { response.status(409).json({ success: false, error: { code: 'IROPS_CONFLICT', message: error.message } }); return; }
@@ -67,6 +65,8 @@ iropsRouter.post('/:disruptionId/affected-bookings', requirePermission('irops:ma
   try {
     const data = await addAffectedBookings({ ...parsed.data, disruptionId: id.data, organizationId: request.tenant.organizationId, userId: request.auth.userId });
     if (!data) { response.status(404).json({ success: false, error: { code: 'DISRUPTION_NOT_FOUND', message: 'Disruption case was not found.' } }); return; }
+    try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'booking_impact_updated', severity: 'warning', title: 'Disruption booking impact updated', message: 'Affected booking references were updated on a disruption case.', resourceType: 'disruption', resourceId: id.data }); }
+    catch (error) { logger.warn({ err: error }, 'Could not persist booking-impact notification'); }
     response.json({ success: true, data });
   } catch (error) {
     if (error instanceof IropsConflictError) { response.status(409).json({ success: false, error: { code: 'IROPS_CONFLICT', message: error.message } }); return; }
