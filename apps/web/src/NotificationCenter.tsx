@@ -81,13 +81,13 @@ export function NotificationCenter({ token, organizationId }: { token: string; o
     try {
       const updated = await request<NotificationItem>(`/notifications/${id}/read`, token, organizationId, { method: 'PATCH' });
       setItems((current) => current.map((item) => item._id === id ? updated : item));
-      setUnreadCount((current) => Math.max(0, current - (items.find((item) => item._id === id)?.readAt ? 0 : 1)));
+      setUnreadCount((current) => Math.max(0, current - (items.find((item) => item._id === id)?.isRead ? 0 : 1)));
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not update notification.'); }
   }
   async function markAllRead() {
     try {
       await request('/notifications/read-all', token, organizationId, { method: 'PATCH' });
-      setItems((current) => current.map((item) => ({ ...item, readAt: item.isRead ?? new Date().toISOString() })));
+      setItems((current) => current.map((item) => ({ ...item, isRead: true })));
       setUnreadCount(0);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not mark notifications read.'); }
   }
@@ -101,10 +101,10 @@ export function NotificationCenter({ token, organizationId }: { token: string; o
     {loading && items.length === 0 && <p className="muted">Loading notifications…</p>}
     {!loading && items.length === 0 && <p className="muted">No operational notifications yet. New IROPS events will appear here.</p>}
     <div className="notification-list">
-      {items.map((item) => <article className={`notification-item ${item.readAt ? 'is-read' : 'is-unread'}`} key={item._id}>
+      {items.map((item) => <article className={`notification-item ${item.isRead ? 'is-read' : 'is-unread'}`} key={item._id}>
         <span className={`notification-severity severity-${item.severity}`} />
         <div className="notification-copy"><strong>{item.title}</strong><p>{item.message}</p><small>{new Date(item.createdAt).toLocaleString()} · {item.type.replaceAll('_', ' ')}</small></div>
-        {!item.readAt && <button type="button" className="mark-read" onClick={() => void markRead(item._id)}>Mark read</button>}
+        {!item.isRead && <button type="button" className="mark-read" onClick={() => void markRead(item._id)}>Mark read</button>}
       </article>)}
     </div>
   </section>;
