@@ -47,3 +47,23 @@
 .mark-read{background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--cyan);font:10px 'Manrope',sans-serif;padding:7px 9px;cursor:pointer;white-space:nowrap}
 .notification-actions .secondary-action{font-size:10px}
 @media(max-width:520px){.notification-heading{align-items:flex-start;flex-direction:column}.notification-actions{width:100%;justify-content:space-between}.notification-item{gap:8px;padding:10px}.mark-read{font-size:9px;padding:6px}}
+
+.telemetry-intelligence{border-top:1px solid var(--line);padding-top:22px;margin-top:10px}
+.telemetry-lookup{display:flex;align-items:end;gap:10px;max-width:620px;margin:16px 0}
+.telemetry-lookup label{display:grid;gap:7px;flex:1;color:#b8c7d8;font-size:12px;font-weight:600}
+.telemetry-lookup input{min-width:0;width:100%;background:#071626;color:#eaf1fb;border:1px solid var(--line);border-radius:8px;padding:12px 13px;font:12px 'DM Mono',monospace}
+.telemetry-metrics{margin-top:16px}
+.telemetry-status{font-size:16px!important;text-transform:capitalize}
+.telemetry-signal{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.telemetry-signal:last-child{border-bottom:0}
+.signal-dot{width:8px;height:8px;flex:0 0 auto;border-radius:50%;margin-top:5px;background:#8ba0b7}
+.signal-dot.warning{background:#f0bd67;box-shadow:0 0 9px rgba(240,189,103,.3)}
+.telemetry-signal strong{font-size:11px;text-transform:capitalize}
+.telemetry-signal p{font-size:11px;color:#b0bfd0;line-height:1.6;margin:5px 0}
+.telemetry-signal small,.track-point small{font-size:9px;color:var(--muted)}
+.track-point{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.track-point:last-child{border-bottom:0}
+.track-point>div{display:grid;gap:4px}
+.track-point strong{font-size:10px}
+.track-point>span{font:9px 'DM Mono',monospace;color:var(--cyan)}
+@media(max-width:520px){.telemetry-lookup{align-items:stretch;flex-direction:column}.track-point{grid-template-columns:1fr auto}.track-point>small{grid-column:1/-1}}
