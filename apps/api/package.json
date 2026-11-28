@@ -18,7 +18,6 @@
     "helmet": "^8.1.0",
     "mongoose": "^8.19.3",
     "pino": "^10.1.0",
-    "pino-http": "^10.5.0",
     "zod": "^4.1.12"
   },
   "devDependencies": {
