@@ -10,14 +10,14 @@ Every route authenticates the user and resolves `X-Organization-Id` through `req
 
 All endpoints require a bearer access token and `X-Organization-Id`.
 
-| Method | Endpoint | Permission | Purpose |
-|---|---|---|---|
-| GET | `/api/v1/operations/flights` | `flights:read` | Tenant-scoped list, status filter, flight-number search, pagination |
-| POST | `/api/v1/operations/flights` | `flights:write` | Create an organization operations overlay for an existing flight |
-| GET | `/api/v1/operations/flights/:operationId` | `flights:read` | Read one tenant operation |
-| GET | `/api/v1/operations/flights/:operationId/events` | `flights:read` | Read append-only status history |
-| PATCH | `/api/v1/operations/flights/:operationId/status` | `flights:status:update` | Apply a validated operational status transition |
-| PATCH | `/api/v1/operations/flights/:operationId/details` | `flights:write` | Update gate, terminal, estimated times, or note |
+| Method | Endpoint                                          | Permission              | Purpose                                                             |
+| ------ | ------------------------------------------------- | ----------------------- | ------------------------------------------------------------------- |
+| GET    | `/api/v1/operations/flights`                      | `flights:read`          | Tenant-scoped list, status filter, flight-number search, pagination |
+| POST   | `/api/v1/operations/flights`                      | `flights:write`         | Create an organization operations overlay for an existing flight    |
+| GET    | `/api/v1/operations/flights/:operationId`         | `flights:read`          | Read one tenant operation                                           |
+| GET    | `/api/v1/operations/flights/:operationId/events`  | `flights:read`          | Read append-only status history                                     |
+| PATCH  | `/api/v1/operations/flights/:operationId/status`  | `flights:status:update` | Apply a validated operational status transition                     |
+| PATCH  | `/api/v1/operations/flights/:operationId/details` | `flights:write`         | Update gate, terminal, estimated times, or note                     |
 
 Creation accepts `{ "flightId": "<Mongo ObjectId>" }`. A duplicate organization/flight overlay returns HTTP 409. The same shared flight may have independent operations overlays for different organizations.
 
