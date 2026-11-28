@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { Booking, Ticket } from '../bookings/booking.model.js';
 import { FlightOperation } from '../flight-operations/flight-operation.model.js';
 import { Baggage, BaggageEvent } from './baggage.model.js';
-import { isAllowedBaggageTransition } from './baggage.rules.js';
+import { isAllowedBaggageTransition, summarizeBaggageStatuses } from './baggage.rules.js';
 
 export async function createBaggage(input: {
   organizationId: string; userId: string; operationId: string; bookingId?: string; ticketId?: string;
@@ -50,7 +50,7 @@ export async function listBaggage(input: { organizationId: string; operationId?:
   const filter: Record<string, unknown> = { organizationId: input.organizationId };
   if (input.operationId) filter.operationId = input.operationId;
   if (input.status) filter.status = input.status;
-  if (input.bagTag) filter.bagTag = { $regex: input.bagTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), $options: 'i' };
+  if (input.bagTag) filter.bagTag = { $regex: input.bagTag.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&'), $options: 'i' };
   const skip = (input.page - 1) * input.limit;
   const [items, total] = await Promise.all([
     Baggage.find(filter).sort({ createdAt: -1 }).skip(skip).limit(input.limit).lean(),
@@ -102,23 +102,13 @@ export async function changeBaggageStatus(input: {
 export async function reconcileFlightBaggage(organizationId: string, operationId: string) {
   const operation = await FlightOperation.findOne({ _id: operationId, organizationId }).select('_id flightId status updatedAt').lean();
   if (!operation) return null;
-  const [bags, expectedBookings] = await Promise.all([
-    Baggage.find({ organizationId, operationId }).select('_id status bagTag originAirportId destinationAirportId').lean(),
-    Booking.find({ organizationId, flightId: operation.flightId, status: 'confirmed' }).select('_id passengerCount').lean(),
-  ]);
-  const expectedTickets = await Ticket.find({
-    organizationId, flightId: operation.flightId, bookingId: { $in: expectedBookings.map((booking) => booking._id) }, status: 'issued',
-  }).select('_id bookingId passengerIndex').lean();
-  const expectedBagIds = new Set(expectedTickets.map((ticket) => String(ticket._id)));
-  const linkedTicketIds = new Set(bags.filter((bag) => bag.status !== 'returned').map((bag) => String((bag as typeof bag & { ticketId?: mongoose.Types.ObjectId }).ticketId ?? '')));
-  const missingAtOrigin = expectedTickets.filter((ticket) => !linkedTicketIds.has(String(ticket._id))).length;
-  const notLoaded = bags.filter((bag) => ['accepted', 'screened', 'held', 'delayed'].includes(bag.status)).length;
-  const unexpected = bags.filter((bag) => !bag.ticketId || !expectedBagIds.has(String(bag.ticketId))).length;
-  const misrouted = bags.filter((bag) => bag.status === 'misrouted').length;
-  const unresolvedExceptions = bags.filter((bag) => ['held', 'delayed', 'misrouted', 'lost'].includes(bag.status)).length;
+  const bags = await Baggage.find({ organizationId, operationId }).select('_id status bookingId ticketId').lean();
+  const summary = summarizeBaggageStatuses(bags.map((bag) => bag.status));
   return {
     operationId, flightId: operation.flightId, evaluatedAt: new Date().toISOString(),
-    criteria: 'Confirmed bookings with issued tickets are expected; returned bags are excluded from missing-at-origin comparison.',
-    expectedCheckedBags: expectedTickets.length, recordedBags: bags.length, missingAtOrigin, notLoaded, unexpected, misrouted, unresolvedExceptions,
+    summary,
+    unlinkedBags: bags.filter((bag) => !bag.bookingId || !bag.ticketId).length,
+    missingAtOrigin: null,
+    reconciliationLimit: 'Missing-at-origin cannot be calculated until an authoritative check-in or expected-baggage manifest is integrated. No expected bags are inferred from passenger tickets.',
   };
 }
