@@ -4,11 +4,11 @@ import { Notification } from './notification.model.js';
 
 type NotificationPayload = {
   organizationId: string;
-  type: 'irops_created' | 'irops_status_changed' | 'booking_impact_updated';
+  type: 'irops_created' | 'irops_status_changed' | 'booking_impact_updated' | 'flight_status_changed' | 'baggage_created' | 'baggage_status_changed' | 'crew_assignment_created' | 'crew_assignment_status_changed' | 'gate_allocation_created' | 'gate_allocation_status_changed' | 'airport_resource_status_changed';
   severity: 'info' | 'warning' | 'critical';
   title: string;
   message: string;
-  resourceType: 'disruption';
+  resourceType: 'disruption' | 'flight_operation' | 'baggage' | 'crew_assignment' | 'gate_allocation' | 'airport_resource';
   resourceId: string;
 };
 const events = new EventEmitter();
