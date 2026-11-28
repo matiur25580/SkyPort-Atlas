@@ -99,10 +99,14 @@ export async function updateFlightOperationDetails(
 ) {
   const operation = await FlightOperation.findOne({ _id: operationId, organizationId });
   if (!operation) return { kind: 'not-found' as const };
-  const estimatedDepartureAt = details.estimatedDepartureAt ?? operation.estimatedDepartureAt;\n  const estimatedArrivalAt = details.estimatedArrivalAt ?? operation.estimatedArrivalAt;\n  if (estimatedDepartureAt && estimatedArrivalAt && estimatedArrivalAt <= estimatedDepartureAt) return { kind: 'invalid-details' as const };\n  Object.assign(operation, details);
+  const estimatedDepartureAt = details.estimatedDepartureAt ?? operation.estimatedDepartureAt;
+  const estimatedArrivalAt = details.estimatedArrivalAt ?? operation.estimatedArrivalAt;
+  if (estimatedDepartureAt && estimatedArrivalAt && estimatedArrivalAt <= estimatedDepartureAt) return { kind: 'invalid-details' as const };
+  Object.assign(operation, details);
   operation.lastUpdatedByUserId = new mongoose.Types.ObjectId(userId);
-  try { await operation.save(); }
-  catch (error) {
+  try {
+    await operation.save();
+  } catch (error) {
     if (error instanceof mongoose.Error.VersionError) return { kind: 'conflict' as const };
     throw error;
   }
