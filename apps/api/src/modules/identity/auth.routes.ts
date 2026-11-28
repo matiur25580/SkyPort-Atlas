@@ -18,7 +18,7 @@ function setRefreshCookie(response: Response, token: string) {
     maxAge: env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000,
   });
 }
-function clearRefreshCookie(response: import('express').Response) {
+function clearRefreshCookie(response: Response) {
   response.clearCookie('skyport_refresh', { httpOnly: true, secure: env.NODE_ENV === 'production', sameSite: 'strict', path: '/api/v1/auth' });
 }
 function cookieValue(request: Request, name: string): string | undefined {
