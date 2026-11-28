@@ -1,3 +1,5 @@
+import { logger } from '../../config/logger.js';
+import { publishNotification } from '../notifications/notification.service.js';
 import { Router } from 'express';
 import { requirePermission } from '../identity/auth.middleware.js';
 import { changeFlightOperationStatus, createFlightOperation, getFlightOperationEvents, listFlightOperations } from './flight-operation.service.js';
@@ -38,6 +40,8 @@ flightOperationRouter.patch('/:operationId/status', requirePermission('flights:s
       operationId: id.data, ...body.data,
     });
     if (!operation) { response.status(404).json({ success: false, error: { code: 'OPERATION_NOT_FOUND', message: 'Flight operation was not found.' } }); return; }
+    try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'flight_status_changed', severity: body.data.status === 'cancelled' ? 'critical' : body.data.status === 'delayed' ? 'warning' : 'info', title: 'Flight operation status changed', message: `A tenant flight operation changed to ${body.data.status.replaceAll('_', ' ')}.`, resourceType: 'flight_operation', resourceId: id.data }); }
+    catch (error) { logger.warn({ err: error }, 'Could not persist flight status notification'); }
     response.json({ success: true, data: operation });
   } catch (error) {
     if (error instanceof Error && error.name === 'InvalidStatusTransitionError') {

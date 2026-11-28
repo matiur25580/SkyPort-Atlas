@@ -40,4 +40,13 @@ describe('organization role permissions', () => {
     for (const role of ['org_admin', 'airline_ops', 'airport_ops'] as const) expect(rolePermissions[role]).toContain('boarding:manage');
     expect(rolePermissions.passenger).not.toContain('boarding:manage');
   });
+
+  it('grants notification access to operational roles but not passengers', () => {
+    for (const role of ['org_admin', 'airline_ops', 'airport_ops'] as const) {
+      expect(rolePermissions[role]).toContain('notifications:read');
+      expect(rolePermissions[role]).toContain('notifications:manage');
+    }
+    expect(rolePermissions.passenger).not.toContain('notifications:read');
+    expect(rolePermissions.passenger).not.toContain('notifications:manage');
+  });
 });
