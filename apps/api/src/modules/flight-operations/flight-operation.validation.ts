@@ -29,5 +29,5 @@ export const updateOperationDetailsSchema = z.object({
   estimatedDepartureAt: z.coerce.date().optional(),
   estimatedArrivalAt: z.coerce.date().optional(),
   operationalNote: z.string().trim().max(1000).optional(),
-}).strict().refine(value => Object.keys(value).length > 0, 'At least one operational detail is required.');
+}).strict().superRefine((value, context) => {\n  if (value.estimatedDepartureAt && value.estimatedArrivalAt && value.estimatedArrivalAt <= value.estimatedDepartureAt) {\n    context.addIssue({ code: 'custom', path: ['estimatedArrivalAt'], message: 'Estimated arrival must be after estimated departure.' });\n  }\n}).refine(value => Object.keys(value).length > 0, 'At least one operational detail is required.');
 export type OperationListQuery = z.infer<typeof operationListQuerySchema>;
