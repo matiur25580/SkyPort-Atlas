@@ -81,9 +81,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!accessToken || !activeOrganizationId) { setOverview(null); return; }
+    const membership = profile?.organizations.find((item) => item.organization.id === activeOrganizationId);
+    if (!accessToken || !activeOrganizationId || membership?.role === 'passenger') {
+      setOverview(null); setOverviewError(''); return;
+    }
     void loadOverview(accessToken, activeOrganizationId);
-  }, [accessToken, activeOrganizationId, loadOverview]);
+  }, [accessToken, activeOrganizationId, loadOverview, profile]);
 
   useEffect(() => {
     if (!accessToken || !activeOrganizationId) { setMembers([]); return; }
@@ -148,7 +151,7 @@ export default function App() {
         <label>Active organization<select value={activeOrganizationId} onChange={(event) => setActiveOrganizationId(event.target.value)}>{profile.organizations.map((item) => <option key={item.organization.id} value={item.organization.id}>{item.organization.name} · {item.role.replace('_', ' ')}</option>)}</select></label>
         {activeMembership && <div className="org-summary"><span>VERIFIED MEMBERSHIP</span><strong>{activeMembership.organization.name}</strong><small>{activeMembership.organization.slug} · {activeMembership.role.replace('_', ' ')}</small></div>}
 
-        <section className="control-center">
+        {activeMembership?.role !== 'passenger' && <section className="control-center">
           <div className="control-center-heading">
             <div><span className="eyebrow">OPERATIONS SNAPSHOT</span><h3>Operations control center</h3></div>
             <button type="button" className="secondary-action" onClick={() => accessToken && activeOrganizationId && void loadOverview(accessToken, activeOrganizationId)} disabled={overviewLoading || !accessToken}>
@@ -178,7 +181,7 @@ export default function App() {
             </div>
             <p className="session-note">{overview.provenance.note} Snapshot as of {new Date(overview.asOf).toLocaleString()}.</p>
           </>}
-        </section>
+        </section>}
 
         {activeMembership?.role === 'org_admin' && <div className="member-list"><div className="member-title">ORGANIZATION MEMBERS <span>{members.length}</span></div>{members.map((member) => <div className="member-row" key={member.membershipId}><div><strong>{member.user.displayName}</strong><small>{member.user.email}</small></div><span>{member.role.replace('_', ' ')}</span></div>)}{members.length === 0 && <p className="muted">No active members were returned.</p>}</div>}
         <p className="session-note">Your access token is held in memory. The refresh session is stored in an HttpOnly cookie.</p>
