@@ -20,7 +20,8 @@ export async function publishNotification(input: NotificationPayload) {
     organizationId: new mongoose.Types.ObjectId(input.organizationId),
     resourceId: new mongoose.Types.ObjectId(input.resourceId),
   });
-  const { readByUserIds: _readByUserIds, ...safePayload } = notification.toObject();
+  const safePayload = notification.toObject();
+  Reflect.deleteProperty(safePayload, 'readByUserIds');
   const payload = { ...safePayload, isRead: false };
   events.emit(input.organizationId, payload);
   return payload;
@@ -52,7 +53,8 @@ export async function markNotificationRead(organizationId: string, userId: strin
     { new: true },
   ).lean();
   if (!document) return null;
-  const { readByUserIds: _readByUserIds, ...safeDocument } = document;
+  const safeDocument = { ...document };
+  Reflect.deleteProperty(safeDocument, 'readByUserIds');
   return { ...safeDocument, isRead: true };
 }
 export async function markAllNotificationsRead(organizationId: string, userId: string) {
