@@ -37,3 +37,4 @@ Persist event instants in UTC. Keep each airport's IANA timezone (for example, A
 ## Data provenance
 
 Every operational dataset must identify whether it is provider-sourced, manually entered, seeded, or simulated. Demo telemetry must never be presented as verified aircraft telemetry.
+\n\n## Tenant-scoped flight operations\n\nThe shared Flight schedule remains a global reference record. Each organization manages a separate FlightOperation overlay keyed by (organizationId, flightId). The API derives tenant context from an authenticated membership check; all operation and event queries include that organization ID. Operator status changes follow a finite transition graph, use optimistic concurrency, and create append-only event and audit records. No global schedule or provider-originated record is mutated by an organization operator.\n
