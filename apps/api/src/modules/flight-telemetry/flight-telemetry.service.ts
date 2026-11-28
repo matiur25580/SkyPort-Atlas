@@ -5,7 +5,8 @@ const freshnessWindowSeconds=180;
 export async function recordFlightTelemetry(input:{organizationId:string;userId:string;operationId:string;sourceName:string;sourceRecordId?:string;classification:'operator-entered'|'simulated';observedAt:Date;latitude:number;longitude:number;altitudeFeet?:number;groundSpeedKnots?:number;headingDegrees?:number;onGround?:boolean;}){
  const operation=await FlightOperation.findOne({_id:input.operationId,organizationId:input.organizationId}).select('_id status');
  if(!operation||!isTrackableOperationStatus(operation.status))return null;
- const record=await FlightTelemetry.create({...input,recordedBy:input.userId});
+ const {userId,...observation}=input;
+ const record=await FlightTelemetry.create({...observation,recordedBy:userId});
  return {...record.toObject(),freshness:getTelemetryFreshness(record.observedAt,new Date(),freshnessWindowSeconds)};
 }
 export async function listFlightTelemetry(input:{organizationId:string;operationId?:string;classification?:string;page:number;limit:number;}){
