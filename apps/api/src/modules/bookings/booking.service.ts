@@ -2,7 +2,7 @@ import {randomBytes} from 'node:crypto';
 import mongoose from 'mongoose';
 import {Flight} from '../flights/flight.model.js';
 import {FlightOperation} from '../flight-operations/flight-operation.model.js';
-import {Booking} from './booking.model.js';import {BookingEvent} from './booking-event.model.js';import {SeatInventory} from './seat-inventory.model.js';import {Ticket} from './ticket.model.js';import {canCancelBooking,canConfirmBooking} from './booking.rules.js';
+import {Booking,BookingEvent,SeatInventory,Ticket} from './booking.model.js';import {canCancelBooking,canConfirmBooking} from './booking.rules.js';
 function domainError(name:string,message:string){const e=new Error(message);e.name=name;return e;}
 export async function createSeatInventory(i:{organizationId:string;userId:string;flightId:string;capacity:number}){const op=await FlightOperation.findOne({organizationId:i.organizationId,flightId:i.flightId}).select('_id');if(!op)return null;const f=await Flight.findOne({_id:i.flightId,scheduledDepartureAt:{$gt:new Date()},status:{$nin:['cancelled','departed','in_air','landed']}}).select('_id');if(!f)throw domainError('FlightNotBookableError','Flight is not open for booking.');return SeatInventory.create({organizationId:i.organizationId,flightId:i.flightId,capacity:i.capacity,availableSeats:i.capacity,heldSeats:0,confirmedSeats:0,createdBy:i.userId,updatedBy:i.userId});}
 export async function getSeatInventory(org:string,flight:string){return SeatInventory.findOne({organizationId:org,flightId:flight}).select('flightId capacity availableSeats heldSeats confirmedSeats updatedAt').lean();}
