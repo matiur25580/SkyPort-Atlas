@@ -9,7 +9,7 @@ export const permissions = [
   'crew:read', 'crew:create', 'crew:assign', 'ground:read', 'ground:manage', 'ground:task:update',
   'airport_resources:read', 'airport_resources:manage', 'gate_allocations:read', 'gate_allocations:manage',
   'operations:read', 'checkin:read', 'checkin:create', 'boarding:manage',
-  'irops:read', 'irops:manage', 'irops:resolve', 'notifications:read', 'notifications:manage',
+  'irops:read', 'irops:manage', 'irops:resolve', 'notifications:read', 'notifications:manage', 'telemetry:read', 'telemetry:ingest', 'telemetry:read', 'telemetry:ingest',
 ] as const;
 export type Permission = (typeof permissions)[number];
 
