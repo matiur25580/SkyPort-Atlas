@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { NotificationCenter } from './NotificationCenter.js';
+import { NotificationCenter } from './NotificationCenter';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000/api/v1';
 type Envelope<T> = { success: true; data: T } | { success: false; error: { message: string } };
