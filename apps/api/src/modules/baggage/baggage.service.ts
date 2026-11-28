@@ -50,7 +50,7 @@ export async function listBaggage(input: { organizationId: string; operationId?:
   const filter: Record<string, unknown> = { organizationId: input.organizationId };
   if (input.operationId) filter.operationId = input.operationId;
   if (input.status) filter.status = input.status;
-  if (input.bagTag) filter.bagTag = { $regex: input.bagTag.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&'), $options: 'i' };
+  if (input.bagTag) filter.bagTag = input.bagTag.toUpperCase();
   const skip = (input.page - 1) * input.limit;
   const [items, total] = await Promise.all([
     Baggage.find(filter).sort({ createdAt: -1 }).skip(skip).limit(input.limit).lean(),
