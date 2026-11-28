@@ -23,7 +23,7 @@ SkyPort Atlas is an enterprise-oriented MERN platform for major international ai
 - Source provenance, snapshot timestamps, license notes, and verification status.
 - Initial manually curated airline shortlist explicitly marked for verification.
 
-See [reference-data architecture](docs/architecture/reference-data.md) for source limitations and import instructions.
+See docs/architecture/reference-data.md for source limitations and import instructions.
 
 ## Milestone 3 — Aircraft and Flight Schedule Operations
 
@@ -34,7 +34,19 @@ See [reference-data architecture](docs/architecture/reference-data.md) for sourc
 - Read-only, validated, paginated flight search and detail/status-history APIs.
 - Explicit provenance classification: provider-sourced, operator-entered, seeded, or simulated.
 
-This milestone does not invent flight schedules or claim live positions. Flight data is returned only after it is supplied through a controlled provider/operator integration or an explicitly classified fixture. Status mutation endpoints are deferred until authentication, organization scoping, and RBAC are implemented.
+This milestone does not invent flight schedules or claim live positions. Flight data is returned only after it is supplied through a controlled provider/operator integration or an explicitly classified fixture.
+
+## Milestone 4 — Enterprise Authentication, Organizations, Tenant Isolation, and RBAC
+
+- Password-hashed account registration and login with short-lived JWT access tokens.
+- Opaque refresh-token hashing, rotation, reuse detection, session revocation, and HttpOnly refresh cookies.
+- Organization creation, multi-organization memberships, and membership-scoped roles.
+- Server-derived granular permissions and verified tenant context; organization IDs are never trusted as authorization.
+- Append-only application audit events for identity and membership lifecycle actions.
+- Protected organization member listing and assignment APIs.
+- React sign-in/registration and active organization context.
+
+See docs/architecture/identity-and-access.md for security boundaries and production follow-up requirements.
 
 ## Repository layout
 
@@ -64,6 +76,8 @@ npm run dev
 - API: http://localhost:4000/api/v1
 - Health/readiness: http://localhost:4000/api/v1/health
 
+Set JWT_ACCESS_SECRET to a unique random value of at least 32 characters before production use. See docs/architecture/identity-and-access.md.
+
 ## Quality commands
 
 ```bash
@@ -89,8 +103,8 @@ npm run format:check
 
 - [x] Milestone 1: TypeScript monorepo, API/web shells, local infrastructure, CI baseline, documentation.
 - [x] Milestone 2: Airport/airline reference data, schemas, indexes, and international airport dataset importer.
-- [ ] Milestone 3: Aircraft and flight schedule operations API foundation (PR #3 validation in progress).
-- [ ] Milestone 4: Authentication, organizations, tenant isolation, and RBAC.
+- [x] Milestone 3: Aircraft and flight schedule operations API foundation (PR #3 CI passed; awaiting merge).
+- [ ] Milestone 4: Authentication, organizations, tenant isolation, and RBAC (implementation branch in progress).
 - [ ] Milestone 5: Passenger, booking, ticket, check-in, and baggage workflows.
 - [ ] Milestone 6: Airport operations and workforce management.
 - [ ] Milestone 7: Live flight tracking and map-provider integration.

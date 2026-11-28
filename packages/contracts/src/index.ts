@@ -12,3 +12,11 @@ export type FlightScheduleSummary = {
   scheduledArrivalAt: string;
   dataClassification: AviationDataClassification;
 };
+export type OrganizationRole = 'org_admin' | 'airline_ops' | 'airport_ops' | 'passenger';
+export type OrganizationPermission =
+  | 'organization:read' | 'members:read' | 'members:manage'
+  | 'flights:read' | 'flights:write' | 'flights:status:update'
+  | 'airports:read' | 'staff:read' | 'bookings:read' | 'profile:read';
+export type AuthenticatedUser = { id: string; email: string; displayName: string };
+export type OrganizationSummary = { id: string; name: string; slug: string; status: string };
+export type OrganizationMembershipSummary = { organization: OrganizationSummary; role: OrganizationRole };
