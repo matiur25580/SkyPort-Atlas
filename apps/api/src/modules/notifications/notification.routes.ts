@@ -25,22 +25,22 @@ notificationRouter.get('/stream', requirePermission('notifications:read'), (requ
 });
 notificationRouter.get('/', requirePermission('notifications:read'), async (request, response, next) => {
   const parsed = notificationListQuerySchema.safeParse(request.query);
-  if (!parsed.success || !request.tenant) { response.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Invalid notification query.' } }); return; }
+  if (!parsed.success || !request.tenant || !request.auth) { response.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Invalid notification query.' } }); return; }
   try {
-    const data = await listNotifications({ ...parsed.data, organizationId: request.tenant.organizationId });
+    const data = await listNotifications({ ...parsed.data, organizationId: request.tenant.organizationId, userId: request.auth.userId });
     response.json({ success: true, data });
   } catch (error) { next(error); }
 });
 notificationRouter.patch('/read-all', requirePermission('notifications:manage'), async (request, response, next) => {
-  if (!request.tenant) { response.status(400).json({ success: false, error: { code: 'ORGANIZATION_CONTEXT_REQUIRED', message: 'Organization context is required.' } }); return; }
-  try { response.json({ success: true, data: await markAllNotificationsRead(request.tenant.organizationId) }); }
+  if (!request.tenant || !request.auth) { response.status(400).json({ success: false, error: { code: 'ORGANIZATION_CONTEXT_REQUIRED', message: 'Organization context is required.' } }); return; }
+  try { response.json({ success: true, data: await markAllNotificationsRead(request.tenant.organizationId, request.auth.userId) }); }
   catch (error) { next(error); }
 });
 notificationRouter.patch('/:notificationId/read', requirePermission('notifications:manage'), async (request, response, next) => {
   const parsed = notificationIdSchema.safeParse(request.params.notificationId);
-  if (!parsed.success || !request.tenant) { response.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Invalid notification ID.' } }); return; }
+  if (!parsed.success || !request.tenant || !request.auth) { response.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Invalid notification ID.' } }); return; }
   try {
-    const data = await markNotificationRead(request.tenant.organizationId, parsed.data);
+    const data = await markNotificationRead(request.tenant.organizationId, request.auth.userId, parsed.data);
     if (!data) { response.status(404).json({ success: false, error: { code: 'NOTIFICATION_NOT_FOUND', message: 'Notification was not found.' } }); return; }
     response.json({ success: true, data });
   } catch (error) { next(error); }
