@@ -12,7 +12,7 @@ All endpoints require a valid access token and active organization membership. T
 - `PATCH /api/v1/notifications/read-all` — mark all tenant notifications read.
 
 ## Security and delivery
-Notification documents contain operational summaries and resource references, not passenger names, email addresses, booking manifests, credentials, or raw provider payloads. Reads and updates are tenant-filtered. Operational roles receive `notifications:read` and `notifications:manage`; passenger memberships do not.
+Notification documents contain operational summaries and resource references, not passenger names, email addresses, booking manifests, credentials, or raw provider payloads. Reads and updates are tenant-filtered. Read receipts are tracked per member, so one operator marking an alert read does not clear another operator’s inbox. Operational roles receive `notifications:read` and `notifications:manage`; passenger memberships do not.
 
 Notifications are persisted before being emitted. The current event fan-out uses an in-process event emitter, so live delivery is local to one API process. Persisted inbox history remains available after reconnects and across process restarts. A multi-instance deployment needs a shared pub/sub adapter (for example Redis) before SSE events can be fanned out across instances. SSE clients should reconnect and refresh the inbox to recover missed events.
 
