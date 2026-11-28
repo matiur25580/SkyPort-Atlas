@@ -10,6 +10,8 @@ import { healthRouter } from './modules/health/health.routes.js';
 import { airportRouter } from './modules/airports/airport.routes.js';
 import { airlineRouter } from './modules/airlines/airline.routes.js';
 import { flightRouter } from './modules/flights/flight.routes.js';
+import { authRouter } from './modules/identity/auth.routes.js';
+import { organizationRouter } from './modules/identity/organization.routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -25,6 +27,8 @@ app.use((request, response, next) => {
 });
 app.get('/api/v1', (_request, response) => response.json({ success: true, data: { name: 'SkyPort Atlas API', version: 'v1' } }));
 app.use('/api/v1/health', healthRouter);
+app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/organizations', organizationRouter);
 app.use('/api/v1/airports', airportRouter);
 app.use('/api/v1/airlines', airlineRouter);
 app.use('/api/v1/flights', flightRouter);
