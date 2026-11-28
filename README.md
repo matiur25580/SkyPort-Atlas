@@ -1,3 +1,5 @@
+<!-- prettier-ignore-start -->
+
 # SkyPort Atlas
 
 **Global International Aviation Operations & Flight Intelligence Platform**
@@ -282,3 +284,6 @@ before using features outside a controlled development/demo environment.
 ## License
 
 No license has been selected. All rights reserved until the repository owner adds a license.
+
+
+<!-- prettier-ignore-end -->
