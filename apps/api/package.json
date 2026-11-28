@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed:reference-data": "tsx src/scripts/import-reference-data.ts"
   },
   "dependencies": {
     "@skyport/contracts": "0.1.0",

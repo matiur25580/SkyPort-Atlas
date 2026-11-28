@@ -16,6 +16,17 @@ SkyPort Atlas is an enterprise-oriented MERN platform for major international ai
 - Shared API contracts, API versioning, and API tests
 - Dockerfiles, Docker Compose, GitHub Actions CI, and architecture documentation
 
+## Milestone 2 — Airport and Airline Reference Data
+
+- Airport and airline Mongoose models with unique code, compound, text, and geospatial indexes.
+- Validated, read-only, paginated airport and airline reference APIs.
+- Source-backed airport importer for a curated shortlist of 100+ major international gateway candidates.
+- Runway counts and longest open runway aggregated from OurAirports runway data.
+- Source provenance, snapshot timestamps, license notes, and verification status.
+- Initial manually curated airline shortlist explicitly marked for verification.
+
+See docs/architecture/reference-data.md for source limitations and import instructions.
+
 ## Repository layout
 
 ```text
