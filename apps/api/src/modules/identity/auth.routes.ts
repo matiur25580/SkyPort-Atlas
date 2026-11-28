@@ -1,8 +1,8 @@
-import { Router, type Request } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { env } from '../../config/env.js';
 import { authenticate } from './auth.middleware.js';
-import { getUserOrganizations, loginAccount, recordAudit, registerAccount, revokeSession, rotateRefreshToken } from './identity.service.js';
+import { getUserOrganizations, loginAccount, registerAccount, revokeSession, rotateRefreshToken } from './identity.service.js';
 import { loginSchema, refreshSchema, registerSchema } from './identity.validation.js';
 import { User } from './user.model.js';
 
@@ -12,7 +12,7 @@ authRouter.use(authLimiter);
 function requestMeta(request: Request) {
   return { ip: request.ip, userAgent: request.header('user-agent') };
 }
-function setRefreshCookie(response: import('express').Response, token: string) {
+function setRefreshCookie(response: Response, token: string) {
   response.cookie('skyport_refresh', token, {
     httpOnly: true, secure: env.NODE_ENV === 'production', sameSite: 'strict', path: '/api/v1/auth',
     maxAge: env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000,
