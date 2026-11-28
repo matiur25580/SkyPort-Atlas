@@ -87,17 +87,23 @@ async function importAirports(snapshotAt: Date): Promise<number> {
 }
 
 async function importAirlines(): Promise<number> {
-  const operations = curatedAirlines.map((airline) => ({ updateOne: {
-    filter: { iataCode: airline.iataCode },
-    update: { $set: {
-      ...airline, operationalStatus: 'unverified', source: 'manual-curation',
-      sourceUrl: airline.officialWebsite,
-      sourceNote: 'Initial portfolio shortlist. Validate designators and operating status against an authorized source before operational use.',
-      verificationStatus: 'needs-review',
-    } }, upsert: true,
-  } }));
-  await Airline.bulkWrite(operations, { ordered: false });
-  return operations.length;
+  const results = await Promise.all(curatedAirlines.map((airline) =>
+    Airline.updateOne(
+      { iataCode: airline.iataCode },
+      {
+        $set: {
+          ...airline,
+          operationalStatus: 'unverified' as const,
+          source: 'manual-curation' as const,
+          sourceUrl: airline.officialWebsite,
+          sourceNote: 'Initial portfolio shortlist. Validate designators and operating status against an authorized source before operational use.',
+          verificationStatus: 'needs-review' as const,
+        },
+      },
+      { upsert: true },
+    ).exec(),
+  ));
+  return results.length;
 }
 
 async function main(): Promise<void> {
