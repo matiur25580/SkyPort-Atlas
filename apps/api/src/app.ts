@@ -12,6 +12,7 @@ import { airlineRouter } from './modules/airlines/airline.routes.js';
 import { flightRouter } from './modules/flights/flight.routes.js';
 import { authRouter } from './modules/identity/auth.routes.js';
 import { organizationRouter } from './modules/identity/organization.routes.js';
+import { flightOperationsRouter } from './modules/flight-operations/flight-operations.routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -32,5 +33,6 @@ app.use('/api/v1/organizations', organizationRouter);
 app.use('/api/v1/airports', airportRouter);
 app.use('/api/v1/airlines', airlineRouter);
 app.use('/api/v1/flights', flightRouter);
+app.use('/api/v1/operations/flights', flightOperationsRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
