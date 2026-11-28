@@ -78,6 +78,7 @@ flightOperationsRouter.patch('/:operationId/details', requirePermission('flights
     const result = await updateFlightOperationDetails(request.tenant!.organizationId, request.auth!.userId, id.data, body.data, meta(request));
     if (result.kind === 'not-found') { response.status(404).json({ success: false, error: { code: 'OPERATION_NOT_FOUND', message: 'Flight operation was not found.' } }); return; }
     if (result.kind === 'conflict') { response.status(409).json({ success: false, error: { code: 'OPERATION_CONFLICT', message: 'The operation changed concurrently. Reload and retry.' } }); return; }
+    if (result.kind === 'invalid-details') { response.status(400).json({ success: false, error: { code: 'INVALID_OPERATION_TIMES', message: 'Estimated arrival must be after estimated departure.' } }); return; }
     response.json({ success: true, data: result.operation });
   } catch (error) { next(error); }
 });
