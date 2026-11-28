@@ -67,3 +67,27 @@
 .track-point strong{font-size:10px}
 .track-point>span{font:9px 'DM Mono',monospace;color:var(--cyan)}
 @media(max-width:520px){.telemetry-lookup{align-items:stretch;flex-direction:column}.track-point{grid-template-columns:1fr auto}.track-point>small{grid-column:1/-1}}
+
+
+.provider-monitor{border-top:1px solid var(--line);padding-top:22px;margin-top:10px}
+.provider-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.provider-filters label{display:grid;gap:7px;color:#b8c7d8;font-size:11px;font-weight:600}
+.provider-filters input,.provider-filters select{width:100%;min-width:0;background:#071626;color:#eaf1fb;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font:11px 'DM Mono',monospace}
+.provider-run-summary{display:flex;justify-content:space-between;color:var(--muted);font:10px 'DM Mono',monospace;padding:10px 0}
+.provider-run-list{display:grid;gap:9px}
+.provider-run{border:1px solid var(--line);border-radius:9px;padding:13px;background:rgba(4,17,31,.42);min-width:0}
+.provider-run-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.provider-run-top>div{display:grid;gap:5px;min-width:0}
+.provider-run-top strong{font-size:12px;overflow-wrap:anywhere}
+.provider-run-top small,.provider-correlation{font-size:9px;color:var(--muted)}
+.provider-run-status{font:9px 'DM Mono',monospace;text-transform:uppercase;border:1px solid var(--line);border-radius:15px;padding:5px 8px;white-space:nowrap}
+.run-succeeded{color:var(--cyan);border-color:rgba(101,215,223,.3)}
+.run-failed{color:#ffaaa2;border-color:rgba(255,130,110,.35)}
+.run-partial{color:#f0bd67;border-color:rgba(240,189,103,.35)}
+.run-running,.run-queued{color:#b7c8d9}
+.provider-run-counts{display:flex;flex-wrap:wrap;gap:8px 15px;margin:12px 0}
+.provider-run-counts span{font-size:9px;color:var(--muted)}
+.provider-run-counts b{font:11px 'DM Mono',monospace;color:#eaf1fb}
+.provider-failure{font-size:10px;color:#ffaaa2;margin:7px 0}
+.provider-pagination{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media(max-width:520px){.provider-filters{grid-template-columns:1fr}.provider-run-counts{gap:8px 11px}.provider-run{padding:11px}}
