@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { authenticate, requirePermission, requireTenantContext } from '../identity/auth.middleware.js';
 import {
   createFlightOperation, getFlightOperation, listFlightOperationEvents, listFlightOperations,
@@ -11,10 +11,10 @@ import {
 
 export const flightOperationsRouter = Router();
 flightOperationsRouter.use(authenticate, requireTenantContext);
-function invalid(response: import('express').Response, details: unknown) {
+function invalid(response: Response, details: unknown) {
   response.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'The request is invalid.', details } });
 }
-function meta(request: import('express').Request) {
+function meta(request: Request) {
   return { ip: request.ip, userAgent: request.header('user-agent') };
 }
 
