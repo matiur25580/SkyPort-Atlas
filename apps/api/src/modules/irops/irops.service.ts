@@ -25,6 +25,7 @@ async function validateBookings(organizationId: string, operationFlightId: mongo
   if (bookings.length !== ids.length) throw new IropsConflictError('Every affected booking must belong to this organization and flight and remain active.');
   return ids;
 }
+type CreatedDisruption = Record<string, unknown> & { _id: mongoose.Types.ObjectId; type: string; severity: string };
 export async function createDisruption(input: {
   organizationId: string; userId: string; operationId: string; type: string; severity: string; title: string;
   description?: string; reasonCode?: string; estimatedDelayMinutes?: number; divertedAirportCode?: string;
@@ -36,7 +37,7 @@ export async function createDisruption(input: {
   const bookingIds = await validateBookings(input.organizationId, operation.flightId, input.affectedBookingIds);
   const session = await mongoose.startSession();
   try {
-    let created: unknown = null;
+    let created: CreatedDisruption | null = null;
     await session.withTransaction(async () => {
       const createdItems = await DisruptionCase.create([{
         organizationId: input.organizationId, operationId: operation._id, flightId: operation.flightId,
@@ -52,7 +53,7 @@ export async function createDisruption(input: {
         actorUserId: input.userId, eventType: 'case_created', nextStatus: 'open',
         details: { type: input.type, severity: input.severity, affectedBookingCount: bookingIds.length },
       }], { session });
-      created = item.toObject();
+      created = item.toObject() as unknown as CreatedDisruption;
     });
     return created;
   } finally { await session.endSession(); }
