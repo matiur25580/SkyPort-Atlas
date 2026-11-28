@@ -42,6 +42,8 @@ baggageRouter.patch('/:baggageId/status', requirePermission('baggage:status:upda
   try {
     const data = await changeBaggageStatus({ ...parsed.data, baggageId: id.data, organizationId: request.tenant.organizationId, userId: request.auth.userId });
     if (!data) { response.status(404).json({ success: false, error: { code: 'BAGGAGE_NOT_FOUND', message: 'Baggage record not found.' } }); return; }
+    try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'baggage_status_changed', severity: ['lost', 'misrouted', 'delayed'].includes(parsed.data.status) ? 'critical' : 'info', title: 'Baggage status updated', message: `A baggage record moved to ${parsed.data.status.replaceAll('_', ' ')}.`, resourceType: 'baggage', resourceId: id.data }); }
+    catch (error) { logger.warn({ err: error }, 'Could not persist baggage status notification'); }
     response.json({ success: true, data });
   } catch (error) { if (error instanceof Error && error.name === 'InvalidBaggageTransitionError') { response.status(409).json({ success: false, error: { code: 'INVALID_BAGGAGE_TRANSITION', message: error.message } }); return; } next(error); }
 });
