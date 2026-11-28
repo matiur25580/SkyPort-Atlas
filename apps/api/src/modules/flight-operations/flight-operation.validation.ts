@@ -7,7 +7,7 @@ export const operationIdSchema = objectId;
 export const createFlightOperationSchema = z.object({ flightId: objectId });
 export const operationListQuerySchema = z.object({
   status: status.optional(),
-  search: z.string().trim().min(1).max(12).optional(),
+  search: z.string().trim().toUpperCase().min(1).max(12).regex(/^[A-Z0-9]+$/).optional(),
   page: z.coerce.number().int().min(1).max(10000).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(25),
 });
