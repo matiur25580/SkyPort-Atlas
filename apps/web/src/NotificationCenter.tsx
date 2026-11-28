@@ -9,7 +9,7 @@ type NotificationItem = {
   message: string;
   resourceType: string;
   resourceId: string;
-  readAt: string | null;
+  isRead: boolean;
   createdAt: string;
 };
 type NotificationPage = { items: NotificationItem[]; unreadCount: number; pagination: { page: number; limit: number; total: number; totalPages: number } };
@@ -64,7 +64,7 @@ export function NotificationCenter({ token, organizationId }: { token: string; o
             if (!dataLine) continue;
             try {
               const notification = JSON.parse(dataLine.slice(6)) as NotificationItem;
-              setItems((current) => current.some((item) => item._id === notification._id) ? current : [notification, ...current].slice(0, 20));
+              setItems((current) => current.some((item) => item._id === notification._id) ? current : [{ ...notification, isRead: false }, ...current].slice(0, 20));
               setUnreadCount((current) => current + 1);
             } catch { /* Ignore malformed event frames and keep the stream alive. */ }
           }
@@ -87,7 +87,7 @@ export function NotificationCenter({ token, organizationId }: { token: string; o
   async function markAllRead() {
     try {
       await request('/notifications/read-all', token, organizationId, { method: 'PATCH' });
-      setItems((current) => current.map((item) => ({ ...item, readAt: item.readAt ?? new Date().toISOString() })));
+      setItems((current) => current.map((item) => ({ ...item, readAt: item.isRead ?? new Date().toISOString() })));
       setUnreadCount(0);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not mark notifications read.'); }
   }
