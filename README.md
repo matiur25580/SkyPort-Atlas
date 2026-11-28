@@ -48,7 +48,18 @@ This milestone does not invent flight schedules or claim live positions. Flight 
 
 See docs/architecture/identity-and-access.md for security boundaries and production follow-up requirements.
 
-## Milestone 5 — Tenant-Scoped Flight Operations & Disruption Control\n\n- Organization-owned flight operations overlay linked to shared flight schedule records; shared reference schedules remain unchanged.\n- Tenant-scoped operations list/detail and event-history APIs, with membership verification on every request.\n- Controlled status transitions from scheduled through boarding, departure, in-air, and landing, with explicit delay/cancellation paths.\n- Gate, terminal, estimated-time, and operational-note updates with optimistic concurrency protection.\n- Append-only operation events and audit records with actor, reason, and timestamps.\n- React organization flight operations panel.\n\nSee `docs/architecture/flight-operations-control.md` for endpoint contracts, transition rules, and data boundaries.\n\n## Repository layout
+## Milestone 5 — Tenant-Scoped Flight Operations & Disruption Control
+
+- Organization-owned flight operations overlay linked to shared flight schedule records; shared reference schedules remain unchanged.
+- Tenant-scoped operations list/detail and event-history APIs, with membership verification on every request.
+- Controlled status transitions from scheduled through boarding, departure, in-air, and landing, with explicit delay/cancellation paths.
+- Gate, terminal, estimated-time, and operational-note updates with optimistic concurrency protection.
+- Append-only operation events and audit records with actor, reason, and timestamps.
+- React organization flight operations panel.
+
+See `docs/architecture/flight-operations-control.md` for endpoint contracts, transition rules, and data boundaries.
+
+## Repository layout
 
 ```text
 apps/
