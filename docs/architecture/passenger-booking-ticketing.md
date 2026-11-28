@@ -10,7 +10,8 @@ Passenger names/emails are personal data. Use synthetic development records. Bef
 
 ## API
 
-All routes are under /api/v1/bookings:
+All routes are under `/api/v1/bookings`:
+
 - POST /inventory — bookings:manage; configure per-tenant capacity
 - GET /inventory/:flightId — flights:read; inspect counts
 - POST / — bookings:create; create 15-minute hold
