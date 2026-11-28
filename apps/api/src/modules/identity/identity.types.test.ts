@@ -29,6 +29,12 @@ describe('organization role permissions', () => {
     expect(rolePermissions.airline_ops).toContain('gate_allocations:manage');
     expect(rolePermissions.airline_ops).not.toContain('airport_resources:manage');
   });
+  it('grants operations overview access to operational roles but not passengers', () => {
+    expect(rolePermissions.org_admin).toContain('operations:read');
+    expect(rolePermissions.airline_ops).toContain('operations:read');
+    expect(rolePermissions.airport_ops).toContain('operations:read');
+    expect(rolePermissions.passenger).not.toContain('operations:read');
+  });
   it('denies passengers access to airport resource management', () => {
     expect(rolePermissions.passenger).not.toContain('airport_resources:read');
     expect(rolePermissions.passenger).not.toContain('gate_allocations:read');
