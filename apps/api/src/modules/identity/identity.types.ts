@@ -30,7 +30,7 @@ export const rolePermissions: Record<OrganizationRole, readonly Permission[]> = 
     'crew:read', 'ground:read', 'ground:manage', 'ground:task:update',
     'airport_resources:read', 'airport_resources:manage', 'gate_allocations:read', 'gate_allocations:manage',
     'operations:read', 'checkin:read', 'checkin:create', 'boarding:manage',
-    'irops:read', 'irops:manage', 'irops:resolve',
+    'irops:read', 'irops:manage', 'irops:resolve', 'notifications:read', 'notifications:manage',
   ],
   passenger: [
     'organization:read', 'flights:read', 'airports:read', 'bookings:read', 'bookings:create',
