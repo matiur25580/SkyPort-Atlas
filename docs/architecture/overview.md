@@ -2,7 +2,7 @@
 
 SkyPort Atlas is a TypeScript monorepo with independently deployable web and API applications plus shared contracts.
 
-- `apps/web`: React presentation layer. It must not own authorization decisions or operational business rules.
+- `apps/web`: React presentation layer; no authorization or operational business rules.
 - `apps/api`: Express transport layer, application services, domain modules, persistence adapters, and integration boundaries.
 - `packages/contracts`: stable API and shared type contracts.
 
