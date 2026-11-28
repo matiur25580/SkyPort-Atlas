@@ -16,11 +16,11 @@ notificationRouter.get('/stream', requirePermission('notifications:read'), (requ
   response.setHeader('Connection', 'keep-alive');
   response.setHeader('X-Accel-Buffering', 'no');
   response.flushHeaders();
-  response.write(': connected\\n\\n');
+  response.write(': connected\n\n');
   const unsubscribe = subscribeToOrganizationNotifications(organizationId, (payload) => {
-    response.write(`event: notification\\ndata: ${JSON.stringify(payload)}\\n\\n`);
+    response.write(`event: notification\ndata: ${JSON.stringify(payload)}\n\n`);
   });
-  const heartbeat = setInterval(() => response.write(': keep-alive\\n\\n'), 25000);
+  const heartbeat = setInterval(() => response.write(': keep-alive\n\n'), 25000);
   request.on('close', () => { clearInterval(heartbeat); unsubscribe(); });
 });
 notificationRouter.get('/', requirePermission('notifications:read'), async (request, response, next) => {
