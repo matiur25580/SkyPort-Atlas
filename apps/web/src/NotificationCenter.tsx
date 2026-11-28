@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000/api/v1';
 type NotificationItem = {
@@ -30,10 +30,12 @@ export function NotificationCenter({ token, organizationId }: { token: string; o
   const [unreadCount, setUnreadCount] = useState(0);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const seenIds = useRef(new Set<string>());
   const refresh = useCallback(async () => {
     setLoading(true); setError('');
     try {
       const page = await request<NotificationPage>('/notifications?limit=20', token, organizationId);
+      seenIds.current = new Set(page.items.map((item) => item._id));
       setItems(page.items); setUnreadCount(page.unreadCount);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not load notifications.'); }
     finally { setLoading(false); }
@@ -44,38 +46,47 @@ export function NotificationCenter({ token, organizationId }: { token: string; o
   useEffect(() => {
     const controller = new AbortController();
     async function connect() {
-      try {
-        const response = await fetch(`${API_BASE}/notifications/stream`, {
-          headers: { Authorization: `Bearer ${token}`, 'X-Organization-Id': organizationId, Accept: 'text/event-stream' },
-          signal: controller.signal,
-        });
-        if (!response.ok || !response.body) throw new Error('Live notification stream is unavailable.');
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-        while (!controller.signal.aborted) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          const frames = buffer.split('\n\n');
-          buffer = frames.pop() ?? '';
-          for (const frame of frames) {
-            const dataLine = frame.split('\n').find((line) => line.startsWith('data: '));
-            if (!dataLine) continue;
-            try {
-              const notification = JSON.parse(dataLine.slice(6)) as NotificationItem;
-              setItems((current) => current.some((item) => item._id === notification._id) ? current : [{ ...notification, isRead: false }, ...current].slice(0, 20));
-              setUnreadCount((current) => current + 1);
-            } catch { /* Ignore malformed event frames and keep the stream alive. */ }
+      while (!controller.signal.aborted) {
+        try {
+          const response = await fetch(`${API_BASE}/notifications/stream`, {
+            headers: { Authorization: `Bearer ${token}`, 'X-Organization-Id': organizationId, Accept: 'text/event-stream' },
+            signal: controller.signal,
+          });
+          if (!response.ok || !response.body) throw new Error('Live notification stream is unavailable.');
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          while (!controller.signal.aborted) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const frames = buffer.split('\n\n');
+            buffer = frames.pop() ?? '';
+            for (const frame of frames) {
+              const dataLine = frame.split('\n').find((line) => line.startsWith('data: '));
+              if (!dataLine) continue;
+              try {
+                const notification = JSON.parse(dataLine.slice(6)) as NotificationItem;
+                if (!seenIds.current.has(notification._id)) {
+                  seenIds.current.add(notification._id);
+                  setItems((current) => [{ ...notification, isRead: false }, ...current].slice(0, 20));
+                  setUnreadCount((current) => current + 1);
+                }
+              } catch { /* Ignore malformed event frames and keep the stream alive. */ }
+            }
           }
+        } catch (reason) {
+          if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Live notification stream disconnected.');
         }
-      } catch (reason) {
-        if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Live notification stream disconnected.');
+        if (!controller.signal.aborted) {
+          await refresh();
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+        }
       }
     }
     void connect();
     return () => controller.abort();
-  }, [organizationId, token]);
+  }, [organizationId, refresh, token]);
 
   async function markRead(id: string) {
     try {
