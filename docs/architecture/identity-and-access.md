@@ -26,12 +26,10 @@ The airport, airline, and flight schedule read APIs remain global reference/sche
 
 ## Roles and permissions
 
-| Role | Intended audience | Permission boundary |
-|---|---|---|
-| org_admin | Organization owner/admin | All currently defined organization permissions |
-| airline_ops | Airline operations team | Flight read/write/status update, airport read, staff read, member read |
-| airport_ops | Airport operations team | Flight read/status update, airport read, staff read, member read |
-| passenger | Passenger account | Flight/airport read, own booking read, profile read |
+- **org_admin** — Organization owner/admin; all currently defined organization permissions.
+- **airline_ops** — Airline operations team; flight read/write/status update, airport read, staff read, and member read.
+- **airport_ops** — Airport operations team; flight read/status update, airport read, staff read, and member read.
+- **passenger** — Passenger account; flight/airport read, own booking read, and profile read.
 
 Permissions are derived server-side from a fixed role map. Clients cannot submit a permission array or self-assign org_admin. Only an organization admin can add an existing account to an organization, and member assignment is restricted to non-admin operational/passenger roles.
 
