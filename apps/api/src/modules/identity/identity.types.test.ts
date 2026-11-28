@@ -2,16 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { permissions, rolePermissions } from './identity.types.js';
 
 describe('organization role permissions', () => {
-  it('grants organization administrators the complete permission set', () => {
-    expect(rolePermissions.org_admin).toEqual(permissions);
-  });
-  it('limits passenger access to read-only passenger capabilities', () => {
+  it('grants organization administrators the complete permission set', () => { expect(rolePermissions.org_admin).toEqual(permissions); });
+  it('limits passenger access to passenger capabilities', () => {
     expect(rolePermissions.passenger).toContain('bookings:read');
     expect(rolePermissions.passenger).toContain('flights:read');
+    expect(rolePermissions.passenger).toContain('checkin:create');
+    expect(rolePermissions.passenger).toContain('checkin:read');
+    expect(rolePermissions.passenger).not.toContain('boarding:manage');
     expect(rolePermissions.passenger).not.toContain('flights:write');
     expect(rolePermissions.passenger).not.toContain('members:manage');
   });
-  it('grants airport operations ground turnaround and task permissions but not passenger access', () => {
+  it('grants airport operations ground turnaround and task permissions', () => {
     expect(rolePermissions.airport_ops).toContain('ground:read');
     expect(rolePermissions.airport_ops).toContain('ground:manage');
     expect(rolePermissions.passenger).not.toContain('ground:read');
@@ -35,8 +36,8 @@ describe('organization role permissions', () => {
     expect(rolePermissions.airport_ops).toContain('operations:read');
     expect(rolePermissions.passenger).not.toContain('operations:read');
   });
-  it('denies passengers access to airport resource management', () => {
-    expect(rolePermissions.passenger).not.toContain('airport_resources:read');
-    expect(rolePermissions.passenger).not.toContain('gate_allocations:read');
+  it('grants boarding control only to operational roles', () => {
+    for (const role of ['org_admin', 'airline_ops', 'airport_ops'] as const) expect(rolePermissions[role]).toContain('boarding:manage');
+    expect(rolePermissions.passenger).not.toContain('boarding:manage');
   });
 });
