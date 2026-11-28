@@ -14,6 +14,7 @@ import { authRouter } from './modules/identity/auth.routes.js';
 import { organizationRouter } from './modules/identity/organization.routes.js';
 import { authenticate, requireTenantContext } from './modules/identity/auth.middleware.js';
 import { flightOperationRouter } from './modules/flight-operations/flight-operation.routes.js';
+import { bookingRouter } from './modules/bookings/booking.routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -32,6 +33,7 @@ app.use('/api/v1/health', healthRouter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/organizations', organizationRouter);
 app.use('/api/v1/flight-operations', authenticate, requireTenantContext, flightOperationRouter);
+app.use('/api/v1/bookings', authenticate, requireTenantContext, bookingRouter);
 app.use('/api/v1/airports', airportRouter);
 app.use('/api/v1/airlines', airlineRouter);
 app.use('/api/v1/flights', flightRouter);

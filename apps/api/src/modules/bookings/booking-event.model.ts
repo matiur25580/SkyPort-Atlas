@@ -1,0 +1,3 @@
+import {Schema,model} from 'mongoose';
+const schema=new Schema({organizationId:{type:Schema.Types.ObjectId,ref:'Organization',required:true,immutable:true},bookingId:{type:Schema.Types.ObjectId,ref:'Booking',required:true,immutable:true},actorUserId:{type:Schema.Types.ObjectId,ref:'User',required:true,immutable:true},eventType:{type:String,enum:['hold_created','booking_confirmed','booking_cancelled'],required:true,immutable:true},passengerCount:{type:Number,required:true,min:1,immutable:true},occurredAt:{type:Date,required:true,default:Date.now,immutable:true}},{versionKey:false,strict:'throw'});
+schema.index({organizationId:1,bookingId:1,occurredAt:1});export const BookingEvent=model('BookingEvent',schema);
