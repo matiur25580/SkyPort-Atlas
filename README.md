@@ -104,7 +104,15 @@ integration work. The readiness endpoint reports integrations as disabled.
 - Stable provider-scoped idempotency keys and future-timestamp rejection policy.
 - No provider credentials, external endpoint, live feed, or worker is enabled; activation requires a reviewed licensed provider integration.
 
-## 6. Illustrative dashboard gallery
+## 6. Milestone 18 — Provider Ingestion Control Plane & Operational Monitoring
+
+- Tenant-scoped append-only provider ingestion run ledger.
+- Paginated provider run history with status/provider filters.
+- Operational counts for fetched, inserted, duplicate, rejected, and retried records.
+- Allowlisted failure codes; raw provider errors, credentials, and payloads are never exposed.
+- No live provider is activated; licensed provider selection and secret configuration remain prerequisites.
+
+## 7. Illustrative dashboard gallery
 
 The 12 original concept boards below are **illustrative dashboard previews**, not
 screenshots captured from the running application and not live operational data. Flight
@@ -195,7 +203,7 @@ traceability.
 ![Illustrative dashboard 12: Notifications and Audit
 Trail](docs/assets/dashboard/12-notifications-audit.svg)
 
-## 7. Technology stack
+## 8. Technology stack
 
 - **Frontend:** React, TypeScript, Vite, responsive CSS.
 - **Backend:** Node.js, Express 5, TypeScript.
@@ -208,7 +216,7 @@ Trail](docs/assets/dashboard/12-notifications-audit.svg)
   GitHub Actions.
 - **Local infrastructure:** Docker and Docker Compose.
 
-## 8. Repository structure
+## 9. Repository structure
 
 ```text
 apps/api/                 Express API, domain modules, services and models
@@ -218,7 +226,7 @@ docs/architecture/        Architecture decisions and workflow documentation
 docs/assets/dashboard/    12 illustrative dashboard concept boards
 ```
 
-## 9. Local development
+## 10. Local development
 
 **Requirements:** Node.js 22+, npm 10+, Docker Engine/Desktop with Compose.
 
@@ -237,7 +245,7 @@ Set a unique `JWT_ACCESS_SECRET` of at least 32 characters and review all enviro
 before use. MongoDB transaction-backed workflows require a replica set or sharded cluster;
 standalone MongoDB is insufficient for those operations.
 
-## 10. Quality checks
+## 11. Quality checks
 
 ```bash
 npm run lint
@@ -247,7 +255,7 @@ npm run build
 npm run format:check
 ```
 
-## 11. Security, tenancy & data integrity
+## 12. Security, tenancy & data integrity
 
 - Tenant-owned records use the authenticated membership context; client-supplied
   organization IDs are not trusted.
@@ -260,7 +268,7 @@ npm run format:check
 - Passenger, staff, crew, booking, and manifest information is private operational data;
   demo data must be synthetic.
 
-## 12. Current limitations & roadmap
+## 13. Current limitations & roadmap
 
 **Not currently connected:** live ADS-B/aircraft-position feeds; ACARS; airline
 departure-control systems; airport common-use systems; baggage handling systems; live
@@ -282,7 +290,7 @@ scanners, or regulatory identity verification.
 4. Add configurable analytics, operational exports, and audit search.
 5. Add replica-set integration tests for transaction workflows and cross-tenant isolation.
 
-## 13. Documentation
+## 14. Documentation
 
 - [Architecture overview](docs/architecture/overview.md)
 - [Identity and access](docs/architecture/identity-and-access.md)
@@ -292,9 +300,10 @@ scanners, or regulatory identity verification.
 - [Flight telemetry intelligence](docs/architecture/flight-telemetry-intelligence.md)
 - [Flight telemetry replay intelligence](docs/architecture/flight-telemetry-replay-intelligence.md)
 - [Provider ingestion foundation](docs/architecture/provider-ingestion-foundation.md)
+- [Provider ingestion control plane](docs/architecture/provider-ingestion-control-plane.md)
 - [Local development](docs/operations/local-development.md)
 
-## 14. Project status
+## 15. Project status
 
 SkyPort Atlas is an actively developed portfolio-grade platform with enterprise workflow
 foundations. A module or API does not imply integration with an external aviation operator
