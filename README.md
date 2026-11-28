@@ -13,19 +13,28 @@ SkyPort Atlas is an enterprise-oriented MERN platform for major international ai
 - MongoDB/Mongoose connection boundary and readiness endpoint
 - Zod environment validation, centralized errors, and structured logging
 - Helmet security headers, explicit CORS, and bounded request bodies
-- Shared API contracts, API versioning, and API tests
-- Dockerfiles, Docker Compose, GitHub Actions CI, and architecture documentation
+- Shared API contracts, API versioning, API tests, Docker, and GitHub Actions CI
 
 ## Milestone 2 — Airport and Airline Reference Data
 
 - Airport and airline Mongoose models with unique code, compound, text, and geospatial indexes.
 - Validated, read-only, paginated airport and airline reference APIs.
 - Source-backed airport importer for a curated shortlist of 100+ major international gateway candidates.
-- Runway counts and longest open runway aggregated from OurAirports runway data.
 - Source provenance, snapshot timestamps, license notes, and verification status.
 - Initial manually curated airline shortlist explicitly marked for verification.
 
-See docs/architecture/reference-data.md for source limitations and import instructions.
+See [reference-data architecture](docs/architecture/reference-data.md) for source limitations and import instructions.
+
+## Milestone 3 — Aircraft and Flight Schedule Operations
+
+- Aircraft reference records with registration uniqueness, type, capacity, operator, and provenance.
+- Flight schedule records linked to airline, aircraft, origin airport, and destination airport.
+- UTC schedule instants, schedule integrity checks, operational statuses, and indexed query paths.
+- Append-only status-event data model for traceable status history.
+- Read-only, validated, paginated flight search and detail/status-history APIs.
+- Explicit provenance classification: provider-sourced, operator-entered, seeded, or simulated.
+
+This milestone does not invent flight schedules or claim live positions. Flight data is returned only after it is supplied through a controlled provider/operator integration or an explicitly classified fixture. Status mutation endpoints are deferred until authentication, organization scoping, and RBAC are implemented.
 
 ## Repository layout
 
@@ -55,8 +64,6 @@ npm run dev
 - API: http://localhost:4000/api/v1
 - Health/readiness: http://localhost:4000/api/v1/health
 
-The API validates configuration and connects to MongoDB before accepting traffic. Readiness returns a degraded response while MongoDB is unavailable.
-
 ## Quality commands
 
 ```bash
@@ -76,21 +83,19 @@ npm run format:check
 5. Keep audit history append-only where required.
 6. Hide aviation providers behind adapters and retain source/freshness metadata.
 7. Distinguish provider-sourced data from seeded and simulated data.
-8. Protect passenger, staff, crew, and operational records by role.
+8. Protect passenger, staff, crew, booking, and operational records by role.
 
 ## Roadmap
 
 - [x] Milestone 1: TypeScript monorepo, API/web shells, local infrastructure, CI baseline, documentation.
-- [ ] Milestone 2: Airport/airline reference data, schemas, indexes, and international airport dataset.
-- [ ] Milestone 3: Authentication, organizations, tenant isolation, and RBAC.
-- [ ] Milestone 4: Aircraft and international flight domain.
-- [ ] Milestone 5: Airport operations and flight schedules.
-- [ ] Milestone 6: Passenger, booking, ticket, check-in, and baggage workflows.
-- [ ] Milestone 7: Airport staff, pilots, and crew management.
-- [ ] Milestone 8: Live flight tracking and map-provider integration.
-- [ ] Milestone 9: Weather and aircraft telemetry integrations.
-- [ ] Milestone 10: Analytics and administration.
-- [ ] Milestone 11: Security hardening, observability, and deployment.
+- [x] Milestone 2: Airport/airline reference data, schemas, indexes, and international airport dataset importer.
+- [ ] Milestone 3: Aircraft and flight schedule operations API foundation (PR #3 validation in progress).
+- [ ] Milestone 4: Authentication, organizations, tenant isolation, and RBAC.
+- [ ] Milestone 5: Passenger, booking, ticket, check-in, and baggage workflows.
+- [ ] Milestone 6: Airport operations and workforce management.
+- [ ] Milestone 7: Live flight tracking and map-provider integration.
+- [ ] Milestone 8: Weather and aircraft telemetry integrations.
+- [ ] Milestone 9: Analytics, security hardening, observability, and deployment.
 
 ## Data and safety boundaries
 

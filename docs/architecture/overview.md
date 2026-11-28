@@ -8,17 +8,7 @@ SkyPort Atlas is a TypeScript monorepo with independently deployable web and API
 
 ## Backend module convention
 
-```text
-modules/<domain>/
-  <domain>.routes.ts
-  <domain>.controller.ts
-  <domain>.service.ts
-  <domain>.repository.ts
-  <domain>.schema.ts
-  <domain>.types.ts
-```
-
-Routes handle HTTP concerns; controllers translate requests; services enforce use cases and invariants; repositories isolate persistence.
+Routes handle HTTP concerns; services enforce use cases and invariants; persistence models define storage constraints.
 
 ## Cross-cutting boundaries
 
@@ -26,7 +16,7 @@ Routes handle HTTP concerns; controllers translate requests; services enforce us
 - API responses use a stable success/error envelope.
 - Logging redacts credentials and tokens.
 - Request validation belongs at transport boundaries.
-- Authentication and tenant context will be introduced before tenant-owned business data.
+- Authentication and tenant context must be introduced before tenant-owned business data or operational write endpoints.
 - Aviation providers must be hidden behind adapters and expose source, retrieval time, and freshness metadata.
 
 ## Time and geography

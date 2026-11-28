@@ -9,6 +9,7 @@ import { notFoundHandler } from './middleware/not-found.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import { airportRouter } from './modules/airports/airport.routes.js';
 import { airlineRouter } from './modules/airlines/airline.routes.js';
+import { flightRouter } from './modules/flights/flight.routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -26,5 +27,6 @@ app.get('/api/v1', (_request, response) => response.json({ success: true, data: 
 app.use('/api/v1/health', healthRouter);
 app.use('/api/v1/airports', airportRouter);
 app.use('/api/v1/airlines', airlineRouter);
+app.use('/api/v1/flights', flightRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
