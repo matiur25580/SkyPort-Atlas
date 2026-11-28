@@ -8,7 +8,7 @@ export const permissions = [
   'baggage:read', 'baggage:create', 'baggage:status:update', 'baggage:reconcile',
   'crew:read', 'crew:create', 'crew:assign', 'ground:read', 'ground:manage', 'ground:task:update',
   'airport_resources:read', 'airport_resources:manage', 'gate_allocations:read', 'gate_allocations:manage',
-  'operations:read', 'checkin:read', 'checkin:create', 'boarding:manage',
+  'operations:read', 'checkin:read', 'checkin:create', 'boarding:manage', 'irops:read', 'irops:manage', 'irops:resolve', 'irops:read', 'irops:manage', 'irops:resolve',
 ] as const;
 export type Permission = (typeof permissions)[number];
 
@@ -20,7 +20,7 @@ export const rolePermissions: Record<OrganizationRole, readonly Permission[]> = 
     'tickets:read', 'baggage:read', 'baggage:create', 'baggage:status:update', 'baggage:reconcile',
     'crew:read', 'crew:create', 'crew:assign', 'ground:read', 'ground:manage', 'ground:task:update',
     'airport_resources:read', 'gate_allocations:read', 'gate_allocations:manage', 'operations:read',
-    'checkin:read', 'checkin:create', 'boarding:manage',
+    'checkin:read', 'checkin:create', 'boarding:manage', 'irops:read', 'irops:manage', 'irops:resolve',
   ],
   airport_ops: [
     'organization:read', 'members:read', 'flights:read', 'flights:status:update', 'airports:read',

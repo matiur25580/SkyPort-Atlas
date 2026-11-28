@@ -21,6 +21,7 @@ import { crewRouter } from './modules/crew/crew.routes.js';
 import { groundOperationsRouter } from './modules/ground-operations/ground-operations.routes.js';
 import { airportResourceRouter } from './modules/airport-resources/airport-resource.routes.js';
 import { operationsControlRouter } from './modules/operations-control/operations-control.routes.js';
+import { iropsRouter } from './modules/irops/irops.routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -46,6 +47,7 @@ app.use('/api/v1/crew', authenticate, requireTenantContext, crewRouter);
 app.use('/api/v1/ground-operations', authenticate, requireTenantContext, groundOperationsRouter);
 app.use('/api/v1/airport-resources', authenticate, requireTenantContext, airportResourceRouter);
 app.use('/api/v1/operations-control', authenticate, requireTenantContext, operationsControlRouter);
+app.use('/api/v1/irops', authenticate, requireTenantContext, iropsRouter);
 app.use('/api/v1/airports', airportRouter);
 app.use('/api/v1/airlines', airlineRouter);
 app.use('/api/v1/flights', flightRouter);
