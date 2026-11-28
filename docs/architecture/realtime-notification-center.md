@@ -1,7 +1,7 @@
 # Real-time Notification Center
 
 ## Scope
-The notification center provides organization-scoped persisted alerts and near-real-time delivery over Server-Sent Events (SSE). It currently publishes notifications for irregular-operations case creation, status changes, and affected-booking updates. The transport is server-to-client; commands such as marking notifications read remain authenticated HTTP requests.
+The notification center provides organization-scoped persisted alerts and near-real-time delivery over Server-Sent Events (SSE). It currently publishes notifications for flight-operation status changes; baggage creation and status changes; crew assignment creation and status changes; gate allocation creation and status changes; airport resource status changes; and irregular-operations case creation, status changes, and affected-booking updates. The transport is server-to-client; commands such as marking notifications read remain authenticated HTTP requests.
 
 ## API
 All endpoints require a valid access token and active organization membership. The organization is resolved from the authenticated `X-Organization-Id` context; request bodies cannot select a tenant.
