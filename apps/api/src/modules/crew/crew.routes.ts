@@ -64,6 +64,8 @@ crewRouter.patch('/assignments/:assignmentId/status', requirePermission('crew:as
       assignmentId: id.data, status: body.data.status,
     });
     if (!assignment) { response.status(404).json({ success: false, error: { code: 'CREW_ASSIGNMENT_NOT_FOUND', message: 'Crew assignment was not found.' } }); return; }
+    try { await publishNotification({ organizationId: request.tenant.organizationId, type: 'crew_assignment_status_changed', severity: body.data.status === 'cancelled' ? 'warning' : 'info', title: 'Crew assignment updated', message: `A crew duty assignment was ${body.data.status}.`, resourceType: 'crew_assignment', resourceId: id.data }); }
+    catch (error) { logger.warn({ err: error }, 'Could not persist crew assignment status notification'); }
     response.json({ success: true, data: assignment });
   } catch (error) {
     if (error instanceof CrewConflictError) { response.status(409).json({ success: false, error: { code: 'CREW_ASSIGNMENT_CONFLICT', message: error.message } }); return; }
