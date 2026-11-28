@@ -29,13 +29,15 @@ export async function createBaggage(input: {
   try {
     let created: unknown = null;
     await session.withTransaction(async () => {
-      const [bag] = await Baggage.create([{
+      const createdBags = await Baggage.create([{
         organizationId: input.organizationId, operationId: operation._id, flightId: operation.flightId,
         bookingId: input.bookingId, ticketId: input.ticketId, passengerIndex: input.passengerIndex,
         bagTag: input.bagTag, bagType: input.bagType, weight: input.weight, weightUnit: input.weightUnit,
         originAirportId: input.originAirportId, destinationAirportId: input.destinationAirportId,
         status: 'accepted', createdBy: input.userId, updatedBy: input.userId,
       }], { session });
+      const bag = createdBags[0];
+      if (!bag) throw new Error('Baggage record creation returned no document.');
       await BaggageEvent.create([{
         organizationId: input.organizationId, baggageId: bag._id, operationId: operation._id,
         actorUserId: input.userId, eventType: 'bag_accepted', nextStatus: 'accepted',
