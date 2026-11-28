@@ -7,27 +7,28 @@ export const baggageTransitions: Record<string, readonly string[]> = {
   held: ['screened', 'loaded', 'returned', 'lost'],
   delayed: ['screened', 'loaded', 'in_transit', 'arrived', 'misrouted', 'lost', 'returned'],
   misrouted: ['in_transit', 'arrived', 'returned', 'lost'],
-  lost: ['found'],
+  lost: [],
   claimed: [],
   returned: [],
 };
 
 export function isAllowedBaggageTransition(from: string, to: string): boolean {
-  if (from === 'lost' && to === 'found') return true;
   return baggageTransitions[from]?.includes(to) ?? false;
 }
 
-export type ReconciliationBag = {
-  status: string;
-  originAirportId: string;
-  destinationAirportId: string;
-};
-
-export function reconcileBaggage(bags: ReconciliationBag[], expectedBagIds: Set<string>) {
-  const acceptedIds = new Set(bags.map((bag) => (bag as ReconciliationBag & { id?: string }).id).filter(Boolean));
-  const notLoaded = bags.filter((bag) => ['accepted', 'screened', 'held', 'delayed'].includes(bag.status)).length;
-  const misrouted = bags.filter((bag) => bag.status === 'misrouted').length;
-  const unresolvedExceptions = bags.filter((bag) => ['held', 'delayed', 'misrouted', 'lost'].includes(bag.status)).length;
-  const unexpected = [...acceptedIds].filter((id) => !expectedBagIds.has(id)).length;
-  return { recordedBags: bags.length, notLoaded, misrouted, unresolvedExceptions, unexpected };
+export function summarizeBaggageStatuses(statuses: string[]) {
+  return {
+    total: statuses.length,
+    accepted: statuses.filter((status) => status === 'accepted').length,
+    screened: statuses.filter((status) => status === 'screened').length,
+    loaded: statuses.filter((status) => status === 'loaded').length,
+    inTransit: statuses.filter((status) => status === 'in_transit').length,
+    arrived: statuses.filter((status) => status === 'arrived').length,
+    claimed: statuses.filter((status) => status === 'claimed').length,
+    held: statuses.filter((status) => status === 'held').length,
+    delayed: statuses.filter((status) => status === 'delayed').length,
+    misrouted: statuses.filter((status) => status === 'misrouted').length,
+    lost: statuses.filter((status) => status === 'lost').length,
+    returned: statuses.filter((status) => status === 'returned').length,
+  };
 }
