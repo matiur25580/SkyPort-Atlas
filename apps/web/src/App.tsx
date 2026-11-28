@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { FlightOperationsPanel } from './FlightOperationsPanel.js';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000/api/v1';
 type Envelope<T> = { success: true; data: T } | { success: false; error: { message: string } };
@@ -117,6 +118,7 @@ export default function App() {
         <p className="session-note">Your access token is held in memory. The refresh session is stored in an HttpOnly cookie.</p>
       </div>}
     </section>
+    {profile && accessToken && activeOrganizationId && <FlightOperationsPanel accessToken={accessToken} organizationId={activeOrganizationId} />}
     <footer><span>SKYPORT ATLAS <span className="muted">/ GLOBAL INTERNATIONAL AVIATION</span></span><span className="status"><i /> IDENTITY SERVICES ENABLED</span></footer>
   </main>;
 }
