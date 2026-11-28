@@ -7,6 +7,7 @@ import { canTransitionFlightStatus, type FlightOperationalStatus } from './fligh
 import type { OperationListQuery } from './flight-operation.validation.js';
 
 type RequestMeta = { ip?: string; userAgent?: string };
+function escapeRegex(value: string): string { return value.replace(/[.*+?^$()|[\]\\]/g, '\\const flightSummary ='); }
 const flightSummary = 'flightNumber airlineId originAirportId destinationAirportId scheduledDepartureAt scheduledArrivalAt status dataClassification';
 function isDuplicateKey(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === 11000;
@@ -14,7 +15,10 @@ function isDuplicateKey(error: unknown): boolean {
 export async function listFlightOperations(organizationId: string, query: OperationListQuery) {
   const filter: Record<string, unknown> = { organizationId };
   if (query.status) filter.operationalStatus = query.status;
-  if (query.search) filter.flightNumberSearch = query.search;
+  if (query.search) {
+    const matchingFlights = await Flight.find({ flightNumber: new RegExp(escapeRegex(query.search), 'i') }).select('_id').limit(5000).lean();
+    filter.flightId = { $in: matchingFlights.map(flight => flight._id) };
+  }
   const skip = (query.page - 1) * query.limit;
   const [items, total] = await Promise.all([
     FlightOperation.find(filter).sort({ updatedAt: -1 }).skip(skip).limit(query.limit)
@@ -25,11 +29,7 @@ export async function listFlightOperations(organizationId: string, query: Operat
       ] }).lean(),
     FlightOperation.countDocuments(filter),
   ]);
-  const filtered = query.search ? items.filter(item => {
-    const flight = item.flightId as unknown as { flightNumber?: string } | null;
-    return flight?.flightNumber?.toUpperCase().includes(query.search!.toUpperCase());
-  }) : items;
-  return { items: filtered, pagination: { page: query.page, limit: query.limit, total: query.search ? filtered.length : total, totalPages: Math.ceil((query.search ? filtered.length : total) / query.limit) } };
+  return { items, pagination: { page: query.page, limit: query.limit, total, totalPages: Math.ceil(total / query.limit) } };
 }
 export async function getFlightOperation(organizationId: string, operationId: string) {
   return FlightOperation.findOne({ _id: operationId, organizationId })
