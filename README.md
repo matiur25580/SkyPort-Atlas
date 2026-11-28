@@ -69,62 +69,62 @@ The 12 original concept boards below are **illustrative dashboard previews**, no
 ### 01 — Global Operations Command
 An executive command view concept for network posture, movement volume, attention areas, and operational coordination.
 
-<img src="docs/assets/dashboard/01-global-operations.svg" alt="Illustrative dashboard 01: Global Operations Command" width="100%" />
+![Illustrative dashboard 01: Global Operations Command](docs/assets/dashboard/01-global-operations.svg)
 
 ### 02 — Airport Operations Overview
 A station-focused concept for terminal activity, airport status, capacity, and cross-team coordination.
 
-<img src="docs/assets/dashboard/02-airport-operations.svg" alt="Illustrative dashboard 02: Airport Operations Overview" width="100%" />
+![Illustrative dashboard 02: Airport Operations Overview](docs/assets/dashboard/02-airport-operations.svg)
 
 ### 03 — Flight Movement Intelligence
 A flight-centric concept presenting movement stages, route context, schedule variance, and observation freshness.
 
-<img src="docs/assets/dashboard/03-flight-movement.svg" alt="Illustrative dashboard 03: Flight Movement Intelligence" width="100%" />
+![Illustrative dashboard 03: Flight Movement Intelligence](docs/assets/dashboard/03-flight-movement.svg)
 
 ### 04 — Flight Telemetry & Data Provenance
 A tracking concept emphasizing source attribution, observation freshness, and the distinction between operator-entered, simulated, and future provider-sourced data.
 
-<img src="docs/assets/dashboard/04-flight-telemetry.svg" alt="Illustrative dashboard 04: Flight Telemetry and Provenance" width="100%" />
+![Illustrative dashboard 04: Flight Telemetry and Provenance](docs/assets/dashboard/04-flight-telemetry.svg)
 
 ### 05 — Airline Operations Workspace
 A coordination concept for flight portfolio health, turnaround dependencies, disruption queues, and service delivery indicators.
 
-<img src="docs/assets/dashboard/05-airline-operations.svg" alt="Illustrative dashboard 05: Airline Operations Workspace" width="100%" />
+![Illustrative dashboard 05: Airline Operations Workspace](docs/assets/dashboard/05-airline-operations.svg)
 
 ### 06 — Passenger Journey & Check-in
 A passenger-service concept for booking readiness, check-in progress, boarding-pass issuance, and service exceptions.
 
-<img src="docs/assets/dashboard/06-passenger-journey.svg" alt="Illustrative dashboard 06: Passenger Journey and Check-in" width="100%" />
+![Illustrative dashboard 06: Passenger Journey and Check-in](docs/assets/dashboard/06-passenger-journey.svg)
 
 ### 07 — Baggage Tracking & Reconciliation
 A baggage concept for recorded bag events, lifecycle distribution, exception queues, and reconciliation gaps.
 
-<img src="docs/assets/dashboard/07-baggage-operations.svg" alt="Illustrative dashboard 07: Baggage Tracking and Reconciliation" width="100%" />
+![Illustrative dashboard 07: Baggage Tracking and Reconciliation](docs/assets/dashboard/07-baggage-operations.svg)
 
 ### 08 — Crew & Workforce Coordination
 A workforce concept for crew assignment coverage, role readiness, duty allocation, and staffing visibility.
 
-<img src="docs/assets/dashboard/08-crew-coordination.svg" alt="Illustrative dashboard 08: Crew and Workforce Coordination" width="100%" />
+![Illustrative dashboard 08: Crew and Workforce Coordination](docs/assets/dashboard/08-crew-coordination.svg)
 
 ### 09 — Ground Handling & Turnaround
 A turnaround concept for task sequencing, ownership, due-time pressure, blocked work, and administrative readiness summaries.
 
-<img src="docs/assets/dashboard/09-ground-handling.svg" alt="Illustrative dashboard 09: Ground Handling and Turnaround" width="100%" />
+![Illustrative dashboard 09: Ground Handling and Turnaround](docs/assets/dashboard/09-ground-handling.svg)
 
 ### 10 — Airport Resources & Gate Allocation
 A resource-planning concept for stands, gates, equipment availability, allocation windows, and resource conflicts.
 
-<img src="docs/assets/dashboard/10-airport-resources.svg" alt="Illustrative dashboard 10: Airport Resources and Gate Allocation" width="100%" />
+![Illustrative dashboard 10: Airport Resources and Gate Allocation](docs/assets/dashboard/10-airport-resources.svg)
 
 ### 11 — Disruption & Recovery Control
 An irregular-operations concept for disruption severity, affected booking references, investigation stages, and documented recovery plans.
 
-<img src="docs/assets/dashboard/11-disruption-control.svg" alt="Illustrative dashboard 11: Disruption and Recovery Control" width="100%" />
+![Illustrative dashboard 11: Disruption and Recovery Control](docs/assets/dashboard/11-disruption-control.svg)
 
 ### 12 — Notifications & Audit Trail
 A governance concept for tenant-aware alerts, per-user acknowledgement, source context, and traceability.
 
-<img src="docs/assets/dashboard/12-notifications-audit.svg" alt="Illustrative dashboard 12: Notifications and Audit Trail" width="100%" />
+![Illustrative dashboard 12: Notifications and Audit Trail](docs/assets/dashboard/12-notifications-audit.svg)
 
 ## 5. Technology stack
 
