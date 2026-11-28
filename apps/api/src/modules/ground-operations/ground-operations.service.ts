@@ -72,6 +72,9 @@ export async function createGroundTask(input: {
         status: { $nin: ['completed', 'cancelled'] },
       }).session(session);
       if (!turnaround) throw new GroundOperationsConflictError('An active turnaround in this organization is required.');
+      if (input.dueAt && (input.dueAt < turnaround.plannedStartAt || input.dueAt > turnaround.plannedEndAt)) {
+        throw new GroundOperationsConflictError('Task due time must fall within the planned turnaround window.');
+      }
       if (input.assignedToUserId) {
         const membership = await OrganizationMembership.findOne({
           organizationId: input.organizationId, userId: input.assignedToUserId, status: 'active',
