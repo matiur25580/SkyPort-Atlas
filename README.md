@@ -103,9 +103,9 @@ npm run format:check
 
 - [x] Milestone 1: TypeScript monorepo, API/web shells, local infrastructure, CI baseline, documentation.
 - [x] Milestone 2: Airport/airline reference data, schemas, indexes, and international airport dataset importer.
-- [x] Milestone 3: Aircraft and flight schedule operations API foundation (PR #3 CI passed; awaiting merge).
-- [ ] Milestone 4: Authentication, organizations, tenant isolation, and RBAC (implementation branch in progress).
-- [ ] Milestone 5: Passenger, booking, ticket, check-in, and baggage workflows.
+- [x] Milestone 3: Aircraft and flight schedule operations API foundation.
+- [x] Milestone 4: Authentication, organizations, tenant isolation, and RBAC.
+- [ ] Milestone 5: Tenant-scoped flight operations and disruption control.
 - [ ] Milestone 6: Airport operations and workforce management.
 - [ ] Milestone 7: Live flight tracking and map-provider integration.
 - [ ] Milestone 8: Weather and aircraft telemetry integrations.
