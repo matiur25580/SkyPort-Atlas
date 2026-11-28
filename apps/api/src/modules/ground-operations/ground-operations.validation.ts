@@ -30,7 +30,7 @@ export const createGroundTaskSchema = z.object({
   assignedTeam: z.string().trim().min(2).max(100).optional(),
   assignedToUserId: objectId.optional(),
   dueAt: date.optional(),
-}).strict().refine((value) => value.assignedTeam || value.assignedToUserId ? true : true);
+}).strict();
 
 export const groundTaskListQuerySchema = z.object({
   status: z.enum(groundTaskStatuses).optional(),
