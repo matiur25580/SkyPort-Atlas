@@ -20,7 +20,8 @@ export async function publishNotification(input: NotificationPayload) {
     organizationId: new mongoose.Types.ObjectId(input.organizationId),
     resourceId: new mongoose.Types.ObjectId(input.resourceId),
   });
-  const payload = notification.toObject();
+  const { readByUserIds: _readByUserIds, ...safePayload } = notification.toObject();
+  const payload = { ...safePayload, isRead: false };
   events.emit(input.organizationId, payload);
   return payload;
 }
@@ -28,25 +29,36 @@ export function subscribeToOrganizationNotifications(organizationId: string, lis
   events.on(organizationId, listener);
   return () => events.off(organizationId, listener);
 }
-export async function listNotifications(input: { organizationId: string; unreadOnly: boolean; page: number; limit: number }) {
+export async function listNotifications(input: { organizationId: string; userId: string; unreadOnly: boolean; page: number; limit: number }) {
+  const userId = new mongoose.Types.ObjectId(input.userId);
   const filter: Record<string, unknown> = { organizationId: input.organizationId };
-  if (input.unreadOnly) filter.readAt = null;
+  if (input.unreadOnly) filter.readByUserIds = { $ne: userId };
   const skip = (input.page - 1) * input.limit;
-  const [items, total, unreadCount] = await Promise.all([
+  const [documents, total, unreadCount] = await Promise.all([
     Notification.find(filter).sort({ createdAt: -1 }).skip(skip).limit(input.limit).lean(),
     Notification.countDocuments(filter),
-    Notification.countDocuments({ organizationId: input.organizationId, readAt: null }),
+    Notification.countDocuments({ organizationId: input.organizationId, readByUserIds: { $ne: userId } }),
   ]);
+  const items = documents.map(({ readByUserIds, ...item }) => ({
+    ...item,
+    isRead: readByUserIds.some((id) => id.toString() === input.userId),
+  }));
   return { items, pagination: { page: input.page, limit: input.limit, total, totalPages: Math.ceil(total / input.limit) }, unreadCount };
 }
-export async function markNotificationRead(organizationId: string, notificationId: string) {
-  return Notification.findOneAndUpdate(
+export async function markNotificationRead(organizationId: string, userId: string, notificationId: string) {
+  const document = await Notification.findOneAndUpdate(
     { _id: notificationId, organizationId },
-    [{ $set: { readAt: { $ifNull: ['$readAt', '$$NOW'] } } }],
+    { $addToSet: { readByUserIds: new mongoose.Types.ObjectId(userId) } },
     { new: true },
   ).lean();
+  if (!document) return null;
+  const { readByUserIds: _readByUserIds, ...safeDocument } = document;
+  return { ...safeDocument, isRead: true };
 }
-export async function markAllNotificationsRead(organizationId: string) {
-  const result = await Notification.updateMany({ organizationId, readAt: null }, { $set: { readAt: new Date() } });
+export async function markAllNotificationsRead(organizationId: string, userId: string) {
+  const result = await Notification.updateMany(
+    { organizationId, readByUserIds: { $ne: new mongoose.Types.ObjectId(userId) } },
+    { $addToSet: { readByUserIds: new mongoose.Types.ObjectId(userId) } },
+  );
   return { modifiedCount: result.modifiedCount };
 }
