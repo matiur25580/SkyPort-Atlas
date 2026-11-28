@@ -11,6 +11,11 @@ describe('organization role permissions', () => {
     expect(rolePermissions.passenger).not.toContain('flights:write');
     expect(rolePermissions.passenger).not.toContain('members:manage');
   });
+  it('grants airport operations ground turnaround and task permissions but not passenger access', () => {
+    expect(rolePermissions.airport_ops).toContain('ground:read');
+    expect(rolePermissions.airport_ops).toContain('ground:manage');
+    expect(rolePermissions.passenger).not.toContain('ground:read');
+  });
   it('keeps airport operations from changing flight schedules', () => {
     expect(rolePermissions.airport_ops).toContain('flights:status:update');
     expect(rolePermissions.airport_ops).not.toContain('flights:write');
