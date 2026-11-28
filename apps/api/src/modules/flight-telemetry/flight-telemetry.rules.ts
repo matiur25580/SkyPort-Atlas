@@ -25,10 +25,10 @@ export function analyzeTelemetryTrack(points:TrackPoint[]){
   if(seconds>900)signals.push({code:'observation_gap',severity:'info',from,to,message:`There is a ${Math.round(seconds/60)} minute gap between observations.`});
   const derivedKnots=distanceKm(prev,current)/seconds*1943.844;
   if(derivedKnots>750)signals.push({code:'implausible_ground_speed',severity:'warning',from,to,message:`Position delta implies about ${Math.round(derivedKnots)} knots; review source, timestamps, and coordinates.`});
-  if(current.groundSpeedKnots!==undefined&&Math.abs(derivedKnots-current.groundSpeedKnots)>250&&derivedKnots>80){
+  if(current.groundSpeedKnots!=null&&Math.abs(derivedKnots-current.groundSpeedKnots)>250&&derivedKnots>80){
    signals.push({code:'reported_speed_mismatch',severity:'warning',from,to,message:`Position-derived speed (${Math.round(derivedKnots)} kt) differs from reported speed (${Math.round(current.groundSpeedKnots)} kt) by more than 250 kt.`});
   }
-  if(prev.altitudeFeet!==undefined&&current.altitudeFeet!==undefined&&Math.abs(current.altitudeFeet-prev.altitudeFeet)/seconds*60>12000){
+  if(prev.altitudeFeet!=null&&current.altitudeFeet!=null&&Math.abs(current.altitudeFeet-prev.altitudeFeet)/seconds*60>12000){
    signals.push({code:'altitude_discontinuity',severity:'warning',from,to,message:'Altitude changes by more than 12,000 feet per minute; review observation quality.'});
   }
  }
