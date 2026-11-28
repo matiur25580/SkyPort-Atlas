@@ -11,7 +11,7 @@ const notificationSchema = new Schema({
   message: { type: String, required: true, trim: true, maxlength: 1000, immutable: true },
   resourceType: { type: String, required: true, enum: ['disruption'], immutable: true },
   resourceId: { type: Schema.Types.ObjectId, required: true, immutable: true },
-  readAt: { type: Date, default: null },
+  readByUserIds: [{ type: Schema.Types.ObjectId, ref: 'User' }],
 }, { timestamps: true, versionKey: false, strict: 'throw' });
 notificationSchema.index({ organizationId: 1, createdAt: -1 });
 notificationSchema.index({ organizationId: 1, readAt: 1, createdAt: -1 });
