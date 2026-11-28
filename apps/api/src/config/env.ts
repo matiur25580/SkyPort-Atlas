@@ -18,7 +18,7 @@ if (!parsed.success) {
   console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors);
   throw new Error('Environment validation failed');
 }
-if (parsed.data.NODE_ENV === 'production' && parsed.data.JWT_ACCESS_SECRET === 'local-development-only-change-this-secret') {
+if (parsed.data.NODE_ENV === 'production' && (parsed.data.JWT_ACCESS_SECRET === 'local-development-only-change-this-secret' || parsed.data.JWT_ACCESS_SECRET.startsWith('replace-with-'))) {
   throw new Error('JWT_ACCESS_SECRET must be set to a unique secret in production.');
 }
 export const env = parsed.data;
