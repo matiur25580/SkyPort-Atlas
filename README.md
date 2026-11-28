@@ -20,23 +20,21 @@ A unified operational workspace connecting airport teams, airline operations, pa
 
 ## 2. Delivered platform capabilities
 
-| Domain | Capability |
-| --- | --- |
-| Foundation | React + TypeScript + Vite, Express + TypeScript, MongoDB/Mongoose, shared contracts, validated config, Pino logging, Docker, CI |
-| Airport & airline reference | Source-aware reference records, indexes, read APIs, curated importer |
-| Aircraft & flight schedules | Aircraft and flight models, schedule validation, status history, search, provenance |
-| Identity & tenancy | bcrypt, JWT, refresh rotation/revocation, organizations, memberships, RBAC, audit events |
-| Flight operations | Tenant-owned operations, validated lifecycle transitions, append-only events |
-| Booking & ticketing | Tenant seat inventory, booking holds, confirmation, ticket issuance, cancellation |
-| Check-in & boarding | Passenger self-check-in, opaque boarding-pass references, staff boarding controls |
-| Baggage | Tenant bag records, lifecycle events, persisted-record reconciliation |
-| Crew | Crew records, assignments, lifecycle controls |
-| Ground operations | Turnarounds, ground tasks, assignments, readiness summaries |
-| Airport resources | Resource inventory and gate allocation workflows |
-| Operations Control Center | Tenant-scoped persisted-record KPIs and upcoming-flight summary |
-| Irregular operations | Disruption cases, affected booking references, recovery plans, resolution lifecycle |
-| Notifications | Persisted tenant inbox, per-member read state, authenticated SSE updates |
-| Flight telemetry | Tenant-scoped append-only observations, source classification, freshness, provider readiness |
+- **Foundation:** React + TypeScript + Vite, Express + TypeScript, MongoDB/Mongoose, shared contracts, validated config, Pino logging, Docker, CI.
+- **Airport and airline reference:** source-aware records, indexes, read APIs, curated importer.
+- **Aircraft and flight schedules:** aircraft/flight models, schedule validation, status history, search, provenance.
+- **Identity and tenancy:** bcrypt, JWT, refresh rotation/revocation, organizations, memberships, RBAC, audit events.
+- **Flight operations:** tenant-owned operations, validated lifecycle transitions, append-only events.
+- **Booking and ticketing:** tenant seat inventory, booking holds, confirmation, ticket issuance, cancellation.
+- **Check-in and boarding:** passenger self-check-in, opaque boarding-pass references, staff boarding controls.
+- **Baggage:** tenant bag records, lifecycle events, persisted-record reconciliation.
+- **Crew:** crew records, assignments, lifecycle controls.
+- **Ground operations:** turnarounds, ground tasks, assignments, readiness summaries.
+- **Airport resources:** resource inventory and gate allocation workflows.
+- **Operations Control Center:** tenant-scoped persisted-record KPIs and upcoming-flight summary.
+- **Irregular operations:** disruption cases, affected booking references, recovery plans, resolution lifecycle.
+- **Notifications:** persisted tenant inbox, per-member read state, authenticated SSE updates.
+- **Flight telemetry:** tenant-scoped append-only observations, source classification, freshness, provider readiness.
 
 ## 3. Milestone 15 — Flight Telemetry & Intelligence
 
@@ -55,12 +53,10 @@ A provider-neutral integration foundation for future aircraft-position feeds, wi
 
 All routes require bearer authentication, active organization membership, and the appropriate permission.
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/api/v1/flight-telemetry` | Append an operator-entered or simulated observation |
-| GET | `/api/v1/flight-telemetry` | Paginated history; filter by operation/classification |
-| GET | `/api/v1/flight-telemetry/:operationId/latest` | Latest observation and freshness |
-| GET | `/api/v1/flight-telemetry/provider-readiness` | Provider configuration status and stored counts |
+- **POST** `/api/v1/flight-telemetry` — append an operator-entered or simulated observation.
+- **GET** `/api/v1/flight-telemetry` — paginated history; filter by operation/classification.
+- **GET** `/api/v1/flight-telemetry/:operationId/latest` — latest observation and freshness.
+- **GET** `/api/v1/flight-telemetry/provider-readiness` — provider configuration status and stored counts.
 
 Permissions: `telemetry:read`, `telemetry:ingest`. The current ingest endpoint rejects `provider-sourced`; that classification is reserved for a future verified provider adapter.
 
