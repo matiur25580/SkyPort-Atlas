@@ -25,3 +25,25 @@
 .session-note{overflow-wrap:anywhere}
 @media(max-width:800px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.control-center-heading{align-items:flex-start;flex-direction:column}.flight-row{grid-template-columns:1fr auto}.flight-time{grid-column:1/-1;text-align:left}}
+
+
+.notification-center{border-top:1px solid var(--line);padding-top:22px;margin-top:10px}
+.notification-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.notification-heading h3{font-size:22px;letter-spacing:-.04em;margin:7px 0 0}
+.unread-count{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:20px;background:rgba(101,215,223,.15);color:var(--cyan);font:11px 'DM Mono',monospace;vertical-align:middle;padding:0 6px}
+.notification-actions{display:flex;align-items:center;gap:10px}
+.live-indicator{font:9px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.08em}
+.live-indicator i{display:inline-block;width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-right:6px;box-shadow:0 0 10px rgba(101,215,223,.7)}
+.notification-list{display:grid;gap:8px}
+.notification-item{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid var(--line);border-radius:9px;background:rgba(4,17,31,.42)}
+.notification-item.is-read{opacity:.68}
+.notification-severity{width:7px;height:7px;border-radius:50%;background:#7b91a9;margin-top:5px;flex:0 0 auto}
+.severity-warning{background:#f0bd67;box-shadow:0 0 9px rgba(240,189,103,.35)}
+.severity-critical{background:#ff817b;box-shadow:0 0 9px rgba(255,129,123,.4)}
+.notification-copy{min-width:0;flex:1}
+.notification-copy strong{font-size:12px}
+.notification-copy p{font-size:11px;line-height:1.6;color:#b0bfd0;margin:5px 0}
+.notification-copy small{font-size:9px;color:var(--muted)}
+.mark-read{background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--cyan);font:10px 'Manrope',sans-serif;padding:7px 9px;cursor:pointer;white-space:nowrap}
+.notification-actions .secondary-action{font-size:10px}
+@media(max-width:520px){.notification-heading{align-items:flex-start;flex-direction:column}.notification-actions{width:100%;justify-content:space-between}.notification-item{gap:8px;padding:10px}.mark-read{font-size:9px;padding:6px}}
