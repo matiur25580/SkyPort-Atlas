@@ -8,65 +8,85 @@ SkyPort Atlas is an enterprise-oriented MERN platform for managing major interna
 
 ## Milestone 1 — Foundation
 
-This repository is being established as a TypeScript monorepo with:
+The initial foundation includes:
 - React + TypeScript + Vite web application
 - Node.js + Express + TypeScript API
-- MongoDB/Mongoose infrastructure boundary
-- Environment validation and centralized error handling
-- Health/readiness endpoints
-- Security middleware and explicit CORS configuration
-- Structured logging, request IDs, and API versioning
-- Unit/integration test foundations
-- Dockerfiles and local Docker Compose
-- CI checks and contributor documentation
+- MongoDB/Mongoose connection boundary and readiness endpoint
+- Environment validation, centralized errors, and structured logging
+- Helmet security headers, explicit CORS, and bounded request bodies
+- Shared API contracts, API versioning, and test baseline
+- Dockerfiles, Docker Compose, GitHub Actions CI, and architecture docs
 
 ## Repository layout
 
 ```text
 apps/
-  api/       Express API
-  web/       React application
+  api/                 Express API and domain modules
+  web/                 React application
 packages/
-  config/    Shared TypeScript and lint configuration
-  contracts/ Shared API contracts and validation schemas
-  logger/    Structured logging primitives
-infra/
-  docker/   Container configuration
+  contracts/           Shared API and domain contracts
 docs/
-  architecture/ Architecture decisions and system boundaries
-  development/  Local development and contribution guides
+  architecture/        Architecture overview and decision records
+  operations/          Local development guidance
+infra/                 Reserved for future infrastructure modules
 ```
 
 ## Quick start
 
-Prerequisites: Node.js 22+, pnpm 9+, Docker (optional).
+Requirements: Node.js 22+, npm 10+, and Docker Compose (for local services).
 
 ```bash
-corepack enable
-pnpm install
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env
-pnpm dev
+cp .env.example .env
+docker compose up -d mongo redis
+npm install
+npm run dev
 ```
 
-For a local MongoDB instance:
+- Web application: http://localhost:5173
+- API root: http://localhost:4000/api/v1
+- API health/readiness: http://localhost:4000/api/v1/health
+
+The API validates environment configuration at startup and connects to MongoDB before accepting traffic. The readiness endpoint reports a degraded state while MongoDB is unavailable.
+
+## Quality commands
 
 ```bash
-docker compose up -d mongodb
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run format:check
 ```
 
-## Development status
+## Architecture principles
 
-Milestone 1 establishes the engineering foundation only. Airport, airline, flight, passenger, booking, and telemetry domains will be added in subsequent milestones after their contracts and data provenance rules are defined.
+1. Keep domain rules out of HTTP controllers and route handlers.
+2. Persist event instants in UTC; preserve airport IANA timezones for schedule rules and display.
+3. Never trust client-supplied tenant identifiers for authorization.
+4. Validate all external input at API boundaries.
+5. Keep audit and operational history append-only where the domain requires it.
+6. Hide external aviation providers behind adapters and retain source/freshness metadata.
+7. Clearly distinguish provider-sourced live data from seeded or simulated data.
+8. Protect passenger, staff, crew, and operational records through role-based access.
+
+## Delivery roadmap
+
+- [x] Milestone 1: TypeScript monorepo foundation, API shell, web shell, local infrastructure, CI baseline, and documentation.
+- [ ] Milestone 2: Airport/airline reference data, schemas, indexes, and international airport dataset.
+- [ ] Milestone 3: Authentication, organizations, tenant isolation, and RBAC.
+- [ ] Milestone 4: Aircraft and international flight domain.
+- [ ] Milestone 5: Airport operations and flight schedules.
+- [ ] Milestone 6: Passenger, booking, ticket, check-in, and baggage workflows.
+- [ ] Milestone 7: Airport staff, pilots, and crew management.
+- [ ] Milestone 8: Live flight tracking and map-provider integration.
+- [ ] Milestone 9: Weather and aircraft telemetry integrations.
+- [ ] Milestone 10: Analytics and administration.
+- [ ] Milestone 11: Security hardening, observability, and deployment.
 
 ## Data and safety boundaries
 
-- Airport and flight schedules must be sourced from maintained, appropriately licensed datasets/providers or clearly labeled fixtures.
-- Flight positions and aircraft telemetry require an authorized aviation data provider.
-- Passenger, staff, crew, and booking records are private operational data; demo fixtures must be synthetic.
-- Fuel, passenger manifests, crew assignments, and counter queues are not assumed to be publicly available.
-- This application is an operational management and informational platform, not an air traffic control or flight-safety system.
+Airport and flight schedules must come from maintained, appropriately licensed datasets/providers or clearly labeled fixtures. Flight positions and aircraft telemetry require an authorized provider. Passenger, staff, crew, booking, fuel, and manifest data are private operational data; demonstration records must be synthetic. This platform is not an air traffic control or flight-safety system.
 
 ## License
 
-No license has been selected yet. All rights reserved until a license is added by the repository owner.
+No license has been selected. All rights reserved until a license is added by the repository owner.
