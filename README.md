@@ -96,7 +96,15 @@ integration work. The readiness endpoint reports integrations as disabled.
 - Signals are data-quality review aids only, not flight-safety alerts or verified aircraft
   anomalies. No external provider is connected by this milestone.
 
-## 5. Illustrative dashboard gallery
+## 5. Milestone 17 — Licensed Provider Ingestion Foundation
+
+- Provider-neutral adapter contract and normalized observation schema.
+- Strict validation for coordinates, measurements, identifiers, and batch size.
+- Deterministic retry/backoff policy for transient failures and provider rate limits.
+- Stable provider-scoped idempotency keys and future-timestamp rejection policy.
+- No provider credentials, external endpoint, live feed, or worker is enabled; activation requires a reviewed licensed provider integration.
+
+## 6. Illustrative dashboard gallery
 
 The 12 original concept boards below are **illustrative dashboard previews**, not
 screenshots captured from the running application and not live operational data. Flight
@@ -187,7 +195,7 @@ traceability.
 ![Illustrative dashboard 12: Notifications and Audit
 Trail](docs/assets/dashboard/12-notifications-audit.svg)
 
-## 6. Technology stack
+## 7. Technology stack
 
 - **Frontend:** React, TypeScript, Vite, responsive CSS.
 - **Backend:** Node.js, Express 5, TypeScript.
@@ -200,7 +208,7 @@ Trail](docs/assets/dashboard/12-notifications-audit.svg)
   GitHub Actions.
 - **Local infrastructure:** Docker and Docker Compose.
 
-## 7. Repository structure
+## 8. Repository structure
 
 ```text
 apps/api/                 Express API, domain modules, services and models
@@ -210,7 +218,7 @@ docs/architecture/        Architecture decisions and workflow documentation
 docs/assets/dashboard/    12 illustrative dashboard concept boards
 ```
 
-## 8. Local development
+## 9. Local development
 
 **Requirements:** Node.js 22+, npm 10+, Docker Engine/Desktop with Compose.
 
@@ -229,7 +237,7 @@ Set a unique `JWT_ACCESS_SECRET` of at least 32 characters and review all enviro
 before use. MongoDB transaction-backed workflows require a replica set or sharded cluster;
 standalone MongoDB is insufficient for those operations.
 
-## 9. Quality checks
+## 10. Quality checks
 
 ```bash
 npm run lint
@@ -239,7 +247,7 @@ npm run build
 npm run format:check
 ```
 
-## 10. Security, tenancy & data integrity
+## 11. Security, tenancy & data integrity
 
 - Tenant-owned records use the authenticated membership context; client-supplied
   organization IDs are not trusted.
@@ -252,7 +260,7 @@ npm run format:check
 - Passenger, staff, crew, booking, and manifest information is private operational data;
   demo data must be synthetic.
 
-## 11. Current limitations & roadmap
+## 12. Current limitations & roadmap
 
 **Not currently connected:** live ADS-B/aircraft-position feeds; ACARS; airline
 departure-control systems; airport common-use systems; baggage handling systems; live
@@ -274,7 +282,7 @@ scanners, or regulatory identity verification.
 4. Add configurable analytics, operational exports, and audit search.
 5. Add replica-set integration tests for transaction workflows and cross-tenant isolation.
 
-## 12. Documentation
+## 13. Documentation
 
 - [Architecture overview](docs/architecture/overview.md)
 - [Identity and access](docs/architecture/identity-and-access.md)
@@ -283,9 +291,10 @@ scanners, or regulatory identity verification.
 - [Notification center](docs/architecture/realtime-notification-center.md)
 - [Flight telemetry intelligence](docs/architecture/flight-telemetry-intelligence.md)
 - [Flight telemetry replay intelligence](docs/architecture/flight-telemetry-replay-intelligence.md)
+- [Provider ingestion foundation](docs/architecture/provider-ingestion-foundation.md)
 - [Local development](docs/operations/local-development.md)
 
-## 13. Project status
+## 14. Project status
 
 SkyPort Atlas is an actively developed portfolio-grade platform with enterprise workflow
 foundations. A module or API does not imply integration with an external aviation operator
