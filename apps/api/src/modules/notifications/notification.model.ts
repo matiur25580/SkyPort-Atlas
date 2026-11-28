@@ -14,5 +14,5 @@ const notificationSchema = new Schema({
   readByUserIds: [{ type: Schema.Types.ObjectId, ref: 'User' }],
 }, { timestamps: true, versionKey: false, strict: 'throw' });
 notificationSchema.index({ organizationId: 1, createdAt: -1 });
-notificationSchema.index({ organizationId: 1, readAt: 1, createdAt: -1 });
+notificationSchema.index({ organizationId: 1, readByUserIds: 1, createdAt: -1 });
 export const Notification = model('Notification', notificationSchema);
