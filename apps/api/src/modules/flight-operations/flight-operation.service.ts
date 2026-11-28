@@ -7,7 +7,6 @@ import { canTransitionFlightStatus, type FlightOperationalStatus } from './fligh
 import type { OperationListQuery } from './flight-operation.validation.js';
 
 type RequestMeta = { ip?: string; userAgent?: string };
-function escapeRegex(value: string): string { return value.replace(/[.*+?^$()|[\]\\]/g, '\\const flightSummary ='); }
 const flightSummary = 'flightNumber airlineId originAirportId destinationAirportId scheduledDepartureAt scheduledArrivalAt status dataClassification';
 function isDuplicateKey(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === 11000;
@@ -16,7 +15,7 @@ export async function listFlightOperations(organizationId: string, query: Operat
   const filter: Record<string, unknown> = { organizationId };
   if (query.status) filter.operationalStatus = query.status;
   if (query.search) {
-    const matchingFlights = await Flight.find({ flightNumber: new RegExp(escapeRegex(query.search), 'i') }).select('_id').limit(5000).lean();
+    const matchingFlights = await Flight.find({ flightNumber: new RegExp(query.search, 'i') }).select('_id').limit(5000).lean();
     filter.flightId = { $in: matchingFlights.map(flight => flight._id) };
   }
   const skip = (query.page - 1) * query.limit;
