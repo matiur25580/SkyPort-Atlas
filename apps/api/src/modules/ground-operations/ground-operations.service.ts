@@ -108,8 +108,7 @@ export async function listGroundTasks(input: {
   if (input.priority) filter.priority = input.priority;
   const skip = (input.page - 1) * input.limit;
   const [items, total] = await Promise.all([
-    GroundTask.find(filter).sort({ priority: -1, dueAt: 1, createdAt: 1 }).skip(skip).limit(input.limit)
-      .populate({ path: 'assignedToUserId', select: 'email displayName' }).lean(),
+    GroundTask.find(filter).sort({ priority: -1, dueAt: 1, createdAt: 1 }).skip(skip).limit(input.limit).lean(),
     GroundTask.countDocuments(filter),
   ]);
   return { items, pagination: { page: input.page, limit: input.limit, total, totalPages: Math.ceil(total / input.limit) } };
@@ -138,7 +137,10 @@ export async function updateGroundTaskStatus(input: {
         _id: task.turnaroundId, organizationId: input.organizationId, status: { $nin: ['completed', 'cancelled'] },
       }).session(session);
       if (!turnaround) throw new GroundOperationsConflictError('Tasks cannot be changed after their turnaround is closed.');
-      if (input.status === 'assigned' && !task.assignedTeam && !task.assignedToUserId) {\n        throw new GroundOperationsConflictError('Assign a team or organization member before moving this task to assigned.');\n      }\n      if (!isAllowedGroundTaskTransition(task.status, input.status)) {
+      if (input.status === 'assigned' && !task.assignedTeam && !task.assignedToUserId) {
+        throw new GroundOperationsConflictError('Assign a team or organization member before moving this task to assigned.');
+      }
+      if (!isAllowedGroundTaskTransition(task.status, input.status)) {
         throw new GroundOperationsConflictError(`Task transition from ${task.status} to ${input.status} is not allowed.`);
       }
       const previousStatus = task.status;
