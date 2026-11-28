@@ -16,7 +16,7 @@ import { authenticate, requireTenantContext } from './modules/identity/auth.midd
 import { flightOperationRouter } from './modules/flight-operations/flight-operation.routes.js';
 import { bookingRouter } from './modules/bookings/booking.routes.js';
 import { baggageRouter } from './modules/baggage/baggage.routes.js';
-import { crewRouter } from './modules/crew/crew.routes.js';
+import { crewRouter } from './modules/crew/crew.routes.js';\nimport { groundOperationsRouter } from './modules/ground-operations/ground-operations.routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -37,7 +37,7 @@ app.use('/api/v1/organizations', organizationRouter);
 app.use('/api/v1/flight-operations', authenticate, requireTenantContext, flightOperationRouter);
 app.use('/api/v1/bookings', authenticate, requireTenantContext, bookingRouter);
 app.use('/api/v1/baggage', authenticate, requireTenantContext, baggageRouter);
-app.use('/api/v1/crew', authenticate, requireTenantContext, crewRouter);
+app.use('/api/v1/crew', authenticate, requireTenantContext, crewRouter);\napp.use('/api/v1/ground-operations', authenticate, requireTenantContext, groundOperationsRouter);
 app.use('/api/v1/airports', airportRouter);
 app.use('/api/v1/airlines', airlineRouter);
 app.use('/api/v1/flights', flightRouter);
