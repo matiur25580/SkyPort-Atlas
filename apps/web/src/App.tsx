@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { NotificationCenter } from './NotificationCenter';
+import { TelemetryIntelligence } from './TelemetryIntelligence';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000/api/v1';
 type Envelope<T> = { success: true; data: T } | { success: false; error: { message: string } };
@@ -152,6 +153,7 @@ export default function App() {
         <label>Active organization<select value={activeOrganizationId} onChange={(event) => setActiveOrganizationId(event.target.value)}>{profile.organizations.map((item) => <option key={item.organization.id} value={item.organization.id}>{item.organization.name} · {item.role.replace('_', ' ')}</option>)}</select></label>
         {activeMembership && <div className="org-summary"><span>VERIFIED MEMBERSHIP</span><strong>{activeMembership.organization.name}</strong><small>{activeMembership.organization.slug} · {activeMembership.role.replace('_', ' ')}</small></div>}
         {activeMembership && activeMembership.role !== 'passenger' && accessToken && <NotificationCenter token={accessToken} organizationId={activeOrganizationId} />}
+        {activeMembership && activeMembership.role !== 'passenger' && accessToken && <TelemetryIntelligence token={accessToken} organizationId={activeOrganizationId} />}
 
         {activeMembership?.role !== 'passenger' && <section className="control-center">
           <div className="control-center-heading">

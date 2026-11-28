@@ -50,7 +50,7 @@ services, and the workflows that support international flight journeys.
   resolution lifecycle.
 - **Notifications:** persisted tenant inbox, per-member read state, authenticated SSE updates.
 - **Flight telemetry:** tenant-scoped append-only observations, source classification,
-  freshness, provider readiness.
+  freshness, provider readiness, chronological replay, and explainable data-quality signals.
 
 ## 3. Milestone 15 — Flight Telemetry & Intelligence
 
@@ -86,7 +86,17 @@ airport common-use provider is configured by this milestone. Provider credential
 licensing, attribution, quotas, polling, retries, and provider normalization remain future
 integration work. The readiness endpoint reports integrations as disabled.
 
-## 4. Illustrative dashboard gallery
+## 4. Milestone 16 — Flight Track Replay & Data-quality Intelligence
+
+- Chronological review of up to 1,000 stored observations for a tenant flight operation.
+- Explainable heuristics for implausible position-derived speed, reported-speed mismatch,
+  altitude discontinuity, and observation gaps.
+- Operations workspace panel with provenance-aware summaries, signal explanations, and
+  recent track points.
+- Signals are data-quality review aids only, not flight-safety alerts or verified aircraft
+  anomalies. No external provider is connected by this milestone.
+
+## 5. Illustrative dashboard gallery
 
 The 12 original concept boards below are **illustrative dashboard previews**, not
 screenshots captured from the running application and not live operational data. Flight
@@ -177,7 +187,7 @@ traceability.
 ![Illustrative dashboard 12: Notifications and Audit
 Trail](docs/assets/dashboard/12-notifications-audit.svg)
 
-## 5. Technology stack
+## 6. Technology stack
 
 - **Frontend:** React, TypeScript, Vite, responsive CSS.
 - **Backend:** Node.js, Express 5, TypeScript.
@@ -190,7 +200,7 @@ Trail](docs/assets/dashboard/12-notifications-audit.svg)
   GitHub Actions.
 - **Local infrastructure:** Docker and Docker Compose.
 
-## 6. Repository structure
+## 7. Repository structure
 
 ```text
 apps/api/                 Express API, domain modules, services and models
@@ -200,7 +210,7 @@ docs/architecture/        Architecture decisions and workflow documentation
 docs/assets/dashboard/    12 illustrative dashboard concept boards
 ```
 
-## 7. Local development
+## 8. Local development
 
 **Requirements:** Node.js 22+, npm 10+, Docker Engine/Desktop with Compose.
 
@@ -219,7 +229,7 @@ Set a unique `JWT_ACCESS_SECRET` of at least 32 characters and review all enviro
 before use. MongoDB transaction-backed workflows require a replica set or sharded cluster;
 standalone MongoDB is insufficient for those operations.
 
-## 8. Quality checks
+## 9. Quality checks
 
 ```bash
 npm run lint
@@ -229,7 +239,7 @@ npm run build
 npm run format:check
 ```
 
-## 9. Security, tenancy & data integrity
+## 10. Security, tenancy & data integrity
 
 - Tenant-owned records use the authenticated membership context; client-supplied
   organization IDs are not trusted.
@@ -242,7 +252,7 @@ npm run format:check
 - Passenger, staff, crew, booking, and manifest information is private operational data;
   demo data must be synthetic.
 
-## 10. Current limitations & roadmap
+## 11. Current limitations & roadmap
 
 **Not currently connected:** live ADS-B/aircraft-position feeds; ACARS; airline
 departure-control systems; airport common-use systems; baggage handling systems; live
@@ -264,7 +274,7 @@ scanners, or regulatory identity verification.
 4. Add configurable analytics, operational exports, and audit search.
 5. Add replica-set integration tests for transaction workflows and cross-tenant isolation.
 
-## 11. Documentation
+## 12. Documentation
 
 - [Architecture overview](docs/architecture/overview.md)
 - [Identity and access](docs/architecture/identity-and-access.md)
@@ -272,9 +282,10 @@ scanners, or regulatory identity verification.
 - [Operations Control Center](docs/architecture/operations-control-center.md)
 - [Notification center](docs/architecture/realtime-notification-center.md)
 - [Flight telemetry intelligence](docs/architecture/flight-telemetry-intelligence.md)
+- [Flight telemetry replay intelligence](docs/architecture/flight-telemetry-replay-intelligence.md)
 - [Local development](docs/operations/local-development.md)
 
-## 12. Project status
+## 13. Project status
 
 SkyPort Atlas is an actively developed portfolio-grade platform with enterprise workflow
 foundations. A module or API does not imply integration with an external aviation operator
