@@ -48,6 +48,17 @@ This milestone does not invent flight schedules or claim live positions. Flight 
 
 See docs/architecture/identity-and-access.md for security boundaries and production follow-up requirements.
 
+## Milestone 5 — Tenant-scoped Flight Operations
+
+- Organization-owned flight operations wrap shared flight schedule references without mutating global reference data.
+- All operational endpoints require a valid access token and verified organization membership; tenant IDs are never trusted from request bodies.
+- RBAC gates operation reads, creation, and status transitions.
+- Validated lifecycle transitions prevent invalid or backward flight-state changes.
+- Append-only operational events record actor, tenant, status transition, note, and timestamp.
+- Organization/flight uniqueness and tenant-scoped query indexes prevent duplicate or cross-tenant operational records.
+
+See docs/architecture/flight-operations.md for API contracts, lifecycle rules, and transaction requirements.
+
 ## Repository layout
 
 ```text
@@ -104,8 +115,8 @@ npm run format:check
 - [x] Milestone 1: TypeScript monorepo, API/web shells, local infrastructure, CI baseline, documentation.
 - [x] Milestone 2: Airport/airline reference data, schemas, indexes, and international airport dataset importer.
 - [x] Milestone 3: Aircraft and flight schedule operations API foundation (PR #3 CI passed; awaiting merge).
-- [ ] Milestone 4: Authentication, organizations, tenant isolation, and RBAC (implementation branch in progress).
-- [ ] Milestone 5: Passenger, booking, ticket, check-in, and baggage workflows.
+- [x] Milestone 4: Authentication, organizations, tenant isolation, and RBAC (merged in PR #4).
+- [ ] Milestone 5: Tenant-scoped flight operations, audited lifecycle transitions, and operator workflows (PR in progress).
 - [ ] Milestone 6: Airport operations and workforce management.
 - [ ] Milestone 7: Live flight tracking and map-provider integration.
 - [ ] Milestone 8: Weather and aircraft telemetry integrations.
