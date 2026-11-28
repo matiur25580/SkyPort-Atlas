@@ -18,8 +18,7 @@ A unified operational workspace connecting airport teams, airline operations, pa
 services, and the workflows that support international flight journeys.
 
 **Target users**
-- Airline operations: flight status, bookings, ticketing, crew, disruptions, telemetry
-  observations.
+- Airline operations: flight status, bookings, ticketing, crew, disruptions, telemetry observations.
 - Airport operations: turnarounds, task readiness, resources, gates, baggage exceptions,
   operational alerts.
 - Organization administrators: tenant setup, membership, permissions, and governance.
@@ -29,8 +28,7 @@ services, and the workflows that support international flight journeys.
 
 - **Foundation:** React + TypeScript + Vite, Express + TypeScript, MongoDB/Mongoose, shared
   contracts, validated config, Pino logging, Docker, CI.
-- **Airport and airline reference:** source-aware records, indexes, read APIs, curated
-  importer.
+- **Airport and airline reference:** source-aware records, indexes, read APIs, curated importer.
 - **Aircraft and flight schedules:** aircraft/flight models, schedule validation, status
   history, search, provenance.
 - **Identity and tenancy:** bcrypt, JWT, refresh rotation/revocation, organizations,
@@ -45,12 +43,10 @@ services, and the workflows that support international flight journeys.
 - **Crew:** crew records, assignments, lifecycle controls.
 - **Ground operations:** turnarounds, ground tasks, assignments, readiness summaries.
 - **Airport resources:** resource inventory and gate allocation workflows.
-- **Operations Control Center:** tenant-scoped persisted-record KPIs and upcoming-flight
-  summary.
+- **Operations Control Center:** tenant-scoped persisted-record KPIs and upcoming-flight summary.
 - **Irregular operations:** disruption cases, affected booking references, recovery plans,
   resolution lifecycle.
-- **Notifications:** persisted tenant inbox, per-member read state, authenticated SSE
-  updates.
+- **Notifications:** persisted tenant inbox, per-member read state, authenticated SSE updates.
 - **Flight telemetry:** tenant-scoped append-only observations, source classification,
   freshness, provider readiness.
 
@@ -61,13 +57,10 @@ observation capture and transparent freshness/provenance today.
 
 **Included**
 - Tenant-scoped observations linked to a flight operation in the same organization.
-- Latitude/longitude validation; optional altitude, ground speed, heading, and on-ground
-  state.
+- Latitude/longitude validation; optional altitude, ground speed, heading, and on-ground state.
 - Explicit `operator-entered` and `simulated` classifications.
-- Source name and optional source record ID; unique partial index for source-level
-  deduplication.
-- Read-time freshness: `fresh`, `stale`, or `future-dated` (default 180-second freshness
-  window).
+- Source name and optional source record ID; unique partial index for source-level deduplication.
+- Read-time freshness: `fresh`, `stale`, or `future-dated` (default 180-second freshness window).
 - Paginated history, latest-observation lookup, provider-readiness reporting.
 - Server-derived tenant scoping and permission-guarded routes. Passengers have no telemetry
   permissions.
@@ -78,8 +71,7 @@ All routes require bearer authentication, active organization membership, and th
 appropriate permission.
 
 - **POST** `/api/v1/flight-telemetry` — append an operator-entered or simulated observation.
-- **GET** `/api/v1/flight-telemetry` — paginated history; filter by
-  operation/classification.
+- **GET** `/api/v1/flight-telemetry` — paginated history; filter by operation/classification.
 - **GET** `/api/v1/flight-telemetry/:operationId/latest` — latest observation and freshness.
 - **GET** `/api/v1/flight-telemetry/provider-readiness` — provider configuration status and
   stored counts.
@@ -243,8 +235,7 @@ npm run format:check
 - Passenger-facing access is narrower than operational access.
 - Operational lifecycle changes use explicit transition rules and append-only event records
   where implemented.
-- Telemetry observations are append-only and must belong to a flight operation in the active
-  tenant.
+- Telemetry observations are append-only and must belong to a flight operation in the active tenant.
 - Source classification and freshness are first-class metadata.
 - Passenger, staff, crew, booking, and manifest information is private operational data;
   demo data must be synthetic.
