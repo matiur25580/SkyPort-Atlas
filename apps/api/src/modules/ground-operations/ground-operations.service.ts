@@ -138,7 +138,7 @@ export async function updateGroundTaskStatus(input: {
         _id: task.turnaroundId, organizationId: input.organizationId, status: { $nin: ['completed', 'cancelled'] },
       }).session(session);
       if (!turnaround) throw new GroundOperationsConflictError('Tasks cannot be changed after their turnaround is closed.');
-      if (!isAllowedGroundTaskTransition(task.status, input.status)) {
+      if (input.status === 'assigned' && !task.assignedTeam && !task.assignedToUserId) {\n        throw new GroundOperationsConflictError('Assign a team or organization member before moving this task to assigned.');\n      }\n      if (!isAllowedGroundTaskTransition(task.status, input.status)) {
         throw new GroundOperationsConflictError(`Task transition from ${task.status} to ${input.status} is not allowed.`);
       }
       const previousStatus = task.status;
