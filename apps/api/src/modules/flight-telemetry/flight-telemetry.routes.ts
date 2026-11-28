@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import {requirePermission} from '../identity/auth.middleware.js';
-import {getLatestFlightTelemetry,getTelemetryProviderReadiness,listFlightTelemetry,recordFlightTelemetry} from './flight-telemetry.service.js';
+import {getFlightTelemetryInsights,getLatestFlightTelemetry,getTelemetryProviderReadiness,listFlightTelemetry,recordFlightTelemetry} from './flight-telemetry.service.js';
 import {createTelemetrySchema,telemetryIdSchema,telemetryListQuerySchema} from './flight-telemetry.validation.js';
 export const flightTelemetryRouter=Router();
 flightTelemetryRouter.get('/provider-readiness',requirePermission('telemetry:read'),async(_req,res,next)=>{try{res.json({success:true,data:await getTelemetryProviderReadiness()});}catch(e){next(e);}});
@@ -16,6 +16,10 @@ flightTelemetryRouter.post('/',requirePermission('telemetry:ingest'),async(req,r
 flightTelemetryRouter.get('/',requirePermission('telemetry:read'),async(req,res,next)=>{
  const parsed=telemetryListQuerySchema.safeParse(req.query);if(!parsed.success||!req.tenant){res.status(400).json({success:false,error:{code:'VALIDATION_ERROR',message:'Invalid telemetry query.'}});return;}
  try{res.json({success:true,data:await listFlightTelemetry({...parsed.data,organizationId:req.tenant.organizationId})});}catch(e){next(e);}
+});
+flightTelemetryRouter.get('/:operationId/insights',requirePermission('telemetry:read'),async(req,res,next)=>{
+ const parsed=telemetryIdSchema.safeParse(req.params.operationId);if(!parsed.success||!req.tenant){res.status(400).json({success:false,error:{code:'VALIDATION_ERROR',message:'Invalid operation ID.'}});return;}
+ try{const data=await getFlightTelemetryInsights(req.tenant.organizationId,parsed.data);if(!data){res.status(404).json({success:false,error:{code:'OPERATION_NOT_FOUND',message:'Flight operation was not found.'}});return;}res.json({success:true,data});}catch(e){next(e);}
 });
 flightTelemetryRouter.get('/:operationId/latest',requirePermission('telemetry:read'),async(req,res,next)=>{
  const parsed=telemetryIdSchema.safeParse(req.params.operationId);if(!parsed.success||!req.tenant){res.status(400).json({success:false,error:{code:'VALIDATION_ERROR',message:'Invalid operation ID.'}});return;}
