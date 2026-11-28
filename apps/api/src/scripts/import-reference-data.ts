@@ -63,27 +63,39 @@ async function importAirports(snapshotAt: Date): Promise<number> {
   );
   const uniqueByIata = new Map(selected.map((row) => [row.iata_code!, row]));
   if (uniqueByIata.size < 100) throw new Error('Expected at least 100 eligible curated gateway candidates; source snapshot yielded ' + uniqueByIata.size + '. No airport writes were performed.');
-  const operations = [...uniqueByIata.values()].map((row) => {
+  const writes = await Promise.all([...uniqueByIata.values()].map((row) => {
     const runway = runwaysByAirport.get(row.ident ?? '');
-    return { updateOne: {
-      filter: { iataCode: row.iata_code },
-      update: { $set: {
-        name: row.name, iataCode: row.iata_code,
+    const airportType = row.type as 'large_airport' | 'medium_airport';
+    const continent = row.continent as 'AF' | 'AN' | 'AS' | 'EU' | 'NA' | 'OC' | 'SA';
+    const iataCode = row.iata_code!;
+    return Airport.updateOne(
+      { iataCode },
+      { $set: {
+        name: row.name!,
+        iataCode,
         ...(row.icao_code ? { icaoCode: row.icao_code } : {}),
         ...(row.municipality ? { municipality: row.municipality } : {}),
-        countryCode: row.iso_country, ...(row.iso_region ? { regionCode: row.iso_region } : {}),
-        continent: row.continent, airportType: row.type, scheduledService: true,
-        location: { type: 'Point', coordinates: [Number(row.longitude_deg), Number(row.latitude_deg)] },
+        countryCode: row.iso_country!,
+        ...(row.iso_region ? { regionCode: row.iso_region } : {}),
+        continent,
+        airportType,
+        scheduledService: true,
+        location: { type: 'Point' as const, coordinates: [Number(row.longitude_deg), Number(row.latitude_deg)] as [number, number] },
         ...(row.elevation_ft ? { elevationFt: Number(row.elevation_ft) } : {}),
         ...(row.home_link ? { officialWebsite: row.home_link } : {}),
         ...(runway ? { runwayCount: runway.count, longestRunwayLengthM: Math.round(runway.longestFt * 0.3048) } : {}),
-        source: 'OurAirports', sourceRecordId: row.id, sourceUrl: SOURCE_URL, sourceLicense: SOURCE_LICENSE,
-        sourceSnapshotAt: snapshotAt, verificationStatus: 'source-listed', internationalHubCandidate: true,
-      } }, upsert: true,
-    } };
-  });
-  await Airport.bulkWrite(operations, { ordered: false });
-  return operations.length;
+        source: 'OurAirports' as const,
+        sourceRecordId: row.id!,
+        sourceUrl: SOURCE_URL,
+        sourceLicense: SOURCE_LICENSE,
+        sourceSnapshotAt: snapshotAt,
+        verificationStatus: 'source-listed' as const,
+        internationalHubCandidate: true,
+      } },
+      { upsert: true },
+    ).exec();
+  }));
+  return writes.length;
 }
 
 async function importAirlines(): Promise<number> {
