@@ -1,5 +1,5 @@
 import { z } from 'zod';
-const objectId = z.string().regex(/^[a-f\\d]{24}$/i);
+const objectId = z.string().length(24).regex(/^[a-f0-9]+$/i);
 export const notificationIdSchema = objectId;
 export const notificationListQuerySchema = z.object({
   unreadOnly: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
