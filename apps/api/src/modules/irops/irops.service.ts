@@ -37,8 +37,7 @@ export async function createDisruption(input: {
   const bookingIds = await validateBookings(input.organizationId, operation.flightId, input.affectedBookingIds);
   const session = await mongoose.startSession();
   try {
-    let created: CreatedDisruption | null = null;
-    await session.withTransaction(async () => {
+    const created = await session.withTransaction(async (): Promise<CreatedDisruption> => {
       const createdItems = await DisruptionCase.create([{
         organizationId: input.organizationId, operationId: operation._id, flightId: operation.flightId,
         type: input.type, severity: input.severity, title: input.title, description: input.description,
@@ -53,7 +52,7 @@ export async function createDisruption(input: {
         actorUserId: input.userId, eventType: 'case_created', nextStatus: 'open',
         details: { type: input.type, severity: input.severity, affectedBookingCount: bookingIds.length },
       }], { session });
-      created = item.toObject() as unknown as CreatedDisruption;
+      return item.toObject() as unknown as CreatedDisruption;
     });
     return created;
   } finally { await session.endSession(); }
