@@ -18,7 +18,7 @@ export async function checkInBooking(input:{organizationId:string;bookingId:stri
   if(tickets.length!==booking.passengerCount)throw domainError('TicketConsistencyError','Every passenger must have a valid issued ticket before check-in.');
   const passes=[];
   for(const ticket of tickets){
-   let pass=await BoardingPass.findOne({organizationId:input.organizationId,ticketId:ticket._id}).session(session);
+   const pass=await BoardingPass.findOne({organizationId:input.organizationId,ticketId:ticket._id}).session(session);
    if(pass){if(pass.status==='void')throw domainError('BoardingPassVoidedError','A void boarding pass cannot be checked in.');passes.push(pass.toObject());continue;}
    const created=await BoardingPass.create([{organizationId:input.organizationId,bookingId:booking._id,ticketId:ticket._id,flightId:booking.flightId,passengerIndex:ticket.passengerIndex,passReference:randomBytes(12).toString('hex').toUpperCase(),status:'checked_in',checkedInAt:new Date(),checkedInBy:input.actorUserId}],{session});
    const createdPass=created[0];if(!createdPass)throw domainError('BoardingPassCreationError','Boarding pass could not be created.');
