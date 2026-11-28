@@ -23,6 +23,7 @@ import { airportResourceRouter } from './modules/airport-resources/airport-resou
 import { operationsControlRouter } from './modules/operations-control/operations-control.routes.js';
 import { iropsRouter } from './modules/irops/irops.routes.js';
 import { notificationRouter } from './modules/notifications/notification.routes.js';
+import { flightTelemetryRouter } from './modules/flight-telemetry/flight-telemetry.routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -50,6 +51,7 @@ app.use('/api/v1/airport-resources', authenticate, requireTenantContext, airport
 app.use('/api/v1/operations-control', authenticate, requireTenantContext, operationsControlRouter);
 app.use('/api/v1/irops', authenticate, requireTenantContext, iropsRouter);
 app.use('/api/v1/notifications', authenticate, requireTenantContext, notificationRouter);
+app.use('/api/v1/flight-telemetry', authenticate, requireTenantContext, flightTelemetryRouter);
 app.use('/api/v1/airports', airportRouter);
 app.use('/api/v1/airlines', airlineRouter);
 app.use('/api/v1/flights', flightRouter);
