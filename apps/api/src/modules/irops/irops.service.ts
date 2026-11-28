@@ -38,13 +38,15 @@ export async function createDisruption(input: {
   try {
     let created: unknown = null;
     await session.withTransaction(async () => {
-      const [item] = await DisruptionCase.create([{
+      const createdItems = await DisruptionCase.create([{
         organizationId: input.organizationId, operationId: operation._id, flightId: operation.flightId,
         type: input.type, severity: input.severity, title: input.title, description: input.description,
         reasonCode: input.reasonCode, estimatedDelayMinutes: input.estimatedDelayMinutes,
         divertedAirportCode: input.divertedAirportCode, affectedBookingIds: bookingIds,
         recoveryPlan: input.recoveryPlan, createdBy: input.userId, updatedBy: input.userId,
       }], { session });
+      const item = createdItems[0];
+      if (!item) throw new Error('Disruption case creation returned no document.');
       await DisruptionEvent.create([{
         organizationId: input.organizationId, disruptionId: item._id, operationId: operation._id,
         actorUserId: input.userId, eventType: 'case_created', nextStatus: 'open',
