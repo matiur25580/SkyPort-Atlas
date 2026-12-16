@@ -16,6 +16,7 @@ const schema = new Schema({
  recordedBy:{type:Schema.Types.ObjectId,ref:'User',required:true,immutable:true},
 },{timestamps:true,versionKey:false});
 schema.index({organizationId:1,operationId:1,observedAt:-1});
+schema.index({organizationId:1,classification:1,observedAt:-1});
 schema.index({organizationId:1,sourceName:1,sourceRecordId:1},{unique:true,partialFilterExpression:{sourceRecordId:{$type:'string'}}});
 export type FlightTelemetryDocument=InferSchemaType<typeof schema>;
 export const FlightTelemetry=model('FlightTelemetry',schema);
