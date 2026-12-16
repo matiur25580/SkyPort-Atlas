@@ -8,7 +8,10 @@ This milestone adds a tenant-scoped operational ledger for future licensed aviat
 
 Each ingestion attempt is represented by an append-only record containing provider ID, organization, optional flight-operation reference, correlation ID, trigger type, lifecycle status, start/end timestamps, fetched/inserted/duplicate/rejected counts, retry count, and a normalized failure code.
 
-The ledger intentionally excludes raw provider payloads, credentials, request headers, passenger information, and arbitrary exception messages. Provider-readiness classification counts are aggregated only after matching the authenticated organization ID; the endpoint never returns a global cross-tenant count. Failure codes are allowlisted; unknown values collapse to UNKNOWN_PROVIDER_FAILURE.
+The ledger intentionally excludes raw provider payloads, credentials, request
+headers, passenger information, and arbitrary exception messages. Provider-readiness
+classification counts are aggregated only after matching the authenticated
+organization ID; the endpoint never returns a global cross-tenant count. Failure codes are allowlisted; unknown values collapse to UNKNOWN_PROVIDER_FAILURE.
 
 ## API
 
