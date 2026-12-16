@@ -40,7 +40,6 @@ Provider credentials, licensing, attribution, quotas, polling, retries, and prov
 - The ingest endpoint is for authenticated operational/manual or demo input, not direct public internet ingestion.
 - Retention, archival, anomaly detection, provider health probes, and multi-provider conflict resolution remain future work.
 
-
 ## Provider readiness tenant boundary
 
 Provider-readiness aggregation must match the active organization before grouping
