@@ -8,11 +8,13 @@ This milestone adds a tenant-scoped operational ledger for future licensed aviat
 
 Each ingestion attempt is represented by an append-only record containing provider ID, organization, optional flight-operation reference, correlation ID, trigger type, lifecycle status, start/end timestamps, fetched/inserted/duplicate/rejected counts, retry count, and a normalized failure code.
 
-The ledger intentionally excludes raw provider payloads, credentials, request headers, passenger information, and arbitrary exception messages. Failure codes are allowlisted; unknown values collapse to UNKNOWN_PROVIDER_FAILURE.
+The ledger intentionally excludes raw provider payloads, credentials, request headers, passenger information, and arbitrary exception messages. Provider-readiness classification counts are aggregated only after matching the authenticated organization ID; the endpoint never returns a global cross-tenant count. Failure codes are allowlisted; unknown values collapse to UNKNOWN_PROVIDER_FAILURE.
 
 ## API
 
 GET /api/v1/flight-telemetry/provider-runs?page=1&limit=20&providerId=...&status=failed
+
+GET /api/v1/flight-telemetry/provider-readiness
 
 Requires bearer authentication, active organization membership, and telemetry:read. Organization scope comes only from authenticated membership context. The API returns paginated run metadata only.
 
@@ -33,3 +35,8 @@ Counts are operational accounting, not proof of aircraft identity, positional ac
 No provider adapter is activated by this milestone. No external URL is accepted from a user, no outbound network fetch is performed, and no credential is stored. A concrete provider must be selected and reviewed for licensing, attribution, terms, quotas, authentication, retention, and regional availability before a worker is enabled. Secrets must be injected from deployment secret management.
 
 This is an observability/control-plane foundation, not a live feed, flight-safety alerting service, ATC tool, collision-avoidance system, or dispatch-release system.
+
+
+## Tenant isolation regression — M20
+
+The provider-readiness endpoint receives its organization ID only from verified tenant middleware. Its aggregation pipeline begins with an organization ObjectId match before grouping by classification. A compound organization/classification/observation-time index supports the scoped query. Unit regression tests verify that separate organization IDs generate distinct first-stage filters. No global readiness aggregation is exposed.
