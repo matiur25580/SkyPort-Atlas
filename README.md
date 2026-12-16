@@ -112,7 +112,15 @@ integration work. The readiness endpoint reports integrations as disabled.
 - Allowlisted failure codes; raw provider errors, credentials, and payloads are never exposed.
 - No live provider is activated; licensed provider selection and secret configuration remain prerequisites.
 
-## 7. Illustrative dashboard gallery
+## 7. Milestone 20 — Tenant-scoped Provider Readiness
+
+- Provider-readiness classification counts are filtered by the authenticated organization before aggregation.
+- The API derives organization scope from verified tenant context; no organization ID is accepted from the query string or request body.
+- A tenant/classification/observation-time index supports the scoped aggregation.
+- Cross-tenant regression tests assert that distinct organization IDs produce distinct first-stage aggregation filters.
+- Provider configuration remains disabled and no live external feed is implied.
+
+## 8. Illustrative dashboard gallery
 
 The 12 original concept boards below are **illustrative dashboard previews**, not
 screenshots captured from the running application and not live operational data. Flight
