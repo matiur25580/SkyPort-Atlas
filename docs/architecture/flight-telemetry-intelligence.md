@@ -43,4 +43,8 @@ Provider credentials, licensing, attribution, quotas, polling, retries, and prov
 
 ## Provider readiness tenant boundary
 
-Provider-readiness aggregation must match the active organization before grouping observation classifications. Global cross-tenant counts are not returned. The endpoint takes organization context from authentication and membership middleware, not client-supplied parameters. M20 adds a tenant/classification/time index and regression tests for distinct organization filters.
+Provider-readiness aggregation must match the active organization before grouping
+observation classifications. Global cross-tenant counts are not returned. The
+endpoint takes organization context from authentication and membership middleware,
+not client-supplied parameters. M20 adds a tenant/classification/time index and
+regression tests for distinct organization filters.
