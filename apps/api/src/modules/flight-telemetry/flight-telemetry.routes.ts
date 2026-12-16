@@ -8,8 +8,9 @@ import { createTelemetrySchema, telemetryIdSchema, telemetryListQuerySchema } fr
 const providerRunQuerySchema = z.object({ page: z.coerce.number().int().min(1).default(1), limit: z.coerce.number().int().min(1).max(100).default(20), providerId: z.string().trim().min(1).max(120).optional(), status: z.enum(['queued', 'running', 'succeeded', 'partial', 'failed', 'skipped']).optional() });
 export const flightTelemetryRouter = Router();
 
-flightTelemetryRouter.get('/provider-readiness', requirePermission('telemetry:read'), async (_req, res, next) => {
-  try { res.json({ success: true, data: await getTelemetryProviderReadiness() }); } catch (error) { next(error); }
+flightTelemetryRouter.get('/provider-readiness', requirePermission('telemetry:read'), async (req, res, next) => {
+  if (!req.tenant) { res.status(401).json({ success: false, error: { code: 'TENANT_CONTEXT_REQUIRED', message: 'An active organization context is required.' } }); return; }
+  try { res.json({ success: true, data: await getTelemetryProviderReadiness(req.tenant.organizationId) }); } catch (error) { next(error); }
 });
 
 flightTelemetryRouter.get('/provider-runs', requirePermission('telemetry:read'), async (req, res, next) => {
