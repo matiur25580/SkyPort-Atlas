@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 import {FlightOperation} from '../flight-operations/flight-operation.model.js';
 import {FlightTelemetry} from './flight-telemetry.model.js';
 import {analyzeTelemetryTrack,getTelemetryFreshness,isTrackableOperationStatus} from './flight-telemetry.rules.js';
@@ -22,8 +23,14 @@ export async function getLatestFlightTelemetry(organizationId:string,operationId
  const latest=await FlightTelemetry.findOne({organizationId,operationId}).sort({observedAt:-1,_id:-1}).lean();
  return {operationId,operationStatus:operation.status,latest:latest?{...latest,freshness:getTelemetryFreshness(latest.observedAt,new Date(),freshnessWindowSeconds)}:null,freshnessWindowSeconds};
 }
-export async function getTelemetryProviderReadiness(){
- const counts=await FlightTelemetry.aggregate([{$group:{_id:'$classification',records:{$sum:1},latestObservedAt:{$max:'$observedAt'}}}]);
+export function buildTelemetryProviderReadinessPipeline(organizationId:string){
+ return [
+  {$match:{organizationId:new Types.ObjectId(organizationId)}},
+  {$group:{_id:'$classification',records:{$sum:1},latestObservedAt:{$max:'$observedAt'}}},
+ ];
+}
+export async function getTelemetryProviderReadiness(organizationId:string){
+ const counts=await FlightTelemetry.aggregate(buildTelemetryProviderReadinessPipeline(organizationId));
  return {mode:'provider-adapter-ready',configuredProviders:[],integrationsEnabled:false,freshnessWindowSeconds,classifications:counts.map(item=>({classification:item._id,records:item.records,latestObservedAt:item.latestObservedAt})),note:'No external aircraft-position provider is configured. Records are operator-entered or simulated unless a future verified adapter writes provider-sourced observations.'};
 }
 
