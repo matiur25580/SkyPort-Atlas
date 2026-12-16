@@ -39,7 +39,6 @@ No provider adapter is activated by this milestone. No external URL is accepted 
 
 This is an observability/control-plane foundation, not a live feed, flight-safety alerting service, ATC tool, collision-avoidance system, or dispatch-release system.
 
-
 ## Tenant isolation regression — M20
 
 The provider-readiness endpoint receives its organization ID only from verified tenant middleware. Its aggregation pipeline begins with an organization ObjectId match before grouping by classification. A compound organization/classification/observation-time index supports the scoped query. Unit regression tests verify that separate organization IDs generate distinct first-stage filters. No global readiness aggregation is exposed.
